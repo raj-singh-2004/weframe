@@ -1,0 +1,80 @@
+import cv2
+from sklearn.cluster import KMeans
+import numpy as np
+import colorsys
+from PIL import Image,ImageDraw
+import base64
+from io import BytesIO
+
+def create_color_swatch(colors,block_size=100):
+    width=block_size*len(colors)
+    height=block_size
+
+    swatch=Image.new('RGB',(width,height))
+    draw=ImageDraw.Draw(swatch)
+
+    for i,color in enumerate(colors):
+        x0=i*block_size
+        x1=(i+1)*block_size
+        draw.rectangle([x0,0,x1,height],fill=tuple(color))
+    
+    buffer=BytesIO()
+    swatch.save(buffer,format="PNG")
+    base64_img=base64.b64encode(buffer.getvalue()).decode('utf-8')
+    return base64_img
+
+def extract_dominant_colors(image_path, k=5):
+    img = cv2.imread(image_path)
+    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    img = cv2.resize(img, (200, 200))
+    img = img.reshape((-1, 3))
+
+    kmeans = KMeans(n_clusters=k, n_init='auto')
+    kmeans.fit(img)
+    return kmeans.cluster_centers_.astype(int).tolist()
+
+def rgb_to_hsv(rgb):
+    r,g,b= [x/255.0 for x in rgb]
+    return colorsys.rgb_to_hsv(r,g,b)
+
+def hsv_to_rgb(hsv):
+    r,g,b=colorsys.hsv_to_rgb(*hsv)
+    return [int(r*255),int(g*255),int(b*255)]
+
+def get_complementary_color(rgb):
+    h,s,v=rgb_to_hsv(rgb)
+    h=(h+0.5)%1.0
+    return hsv_to_rgb((h,s,v))
+
+def get_analogous_colors(rgb):
+    h,s,v=rgb_to_hsv(rgb)
+    shift=1/12
+    return [
+        hsv_to_rgb(((h+shift)%1.0,s,v)),
+        hsv_to_rgb(((h+shift)%1.0,s,v))
+    ]
+
+def get_triadic_colors(rgb):
+    h,s,v=rgb_to_hsv(rgb)
+    return [
+         hsv_to_rgb(((h + 1 / 3) % 1.0, s, v)),
+        hsv_to_rgb(((h + 2 / 3) % 1.0, s, v)),
+    ]
+
+def get_color_distance(c1,c2):
+    return sum((a-b)**2 for a,b in zip(c1,c2)) ** 0.5
+
+def is_analogous(c1,c2):
+    h1,_,_=rgb_to_hsv(c1)
+    h2,_,_=rgb_to_hsv(c2)
+    return abs(h1-h2) < 0.08 or abs(h1-h2)>0.92
+
+def is_complementary(c1,c2):
+    h1,_,_=rgb_to_hsv(c1)
+    h2,_,_=rgb_to_hsv(c2)
+    return abs((h1-h2+1)%1-0.5)<0.18
+
+def is_triadic(c1,c2):
+    h1,_,_=rgb_to_hsv(c1)
+    h2,_,_=rgb_to_hsv(c2)
+    return abs((h1-h2+1)%1-1/3) <0.08 or abs((h1-h2+1)%1-2/3)<0.08
