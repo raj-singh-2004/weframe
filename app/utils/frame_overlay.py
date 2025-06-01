@@ -37,8 +37,8 @@ def overlay_artwork_on_frame(artwork_path,frame_path,face_width=1.0,frame_code='
     frame.paste(combined,(safe_x0,safe_y0),combined)
     # frame.show()
     
-    frame.save(output_path)
-    print(f"Frame saved to {output_path}")
+    # frame.save(output_path)
+    # print(f"Frame saved to {output_path}")
     return frame
 
 if __name__=="__main__":

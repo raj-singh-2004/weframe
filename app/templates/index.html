@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Framing System</title>
+  <style>
+    .frame-option, .mat-option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      border-radius: 8px;
+    }
+    .frame-option.selected, .mat-option.selected {
+      border-color: #007BFF;
+    }
+    .frame-option img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+    }
+    .mat-option {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Upload Artwork and Choose Frame</h1>
+  <form id="uploadForm" enctype="multipart/form-data">
+    <label>Upload Image:</label>
+    <input type="file" name="artwork" required><br><br>
+
+    <input type="hidden" name="frame_code" id="frame_code">
+    <input type="hidden" name="mat_color" id="mat_color">
+
+    <label>Choose Frame Style:</label><br>
+    <div id="frameGallery">
+      {% for frame in frames %}
+      <div class="frame-option" data-code="{{ frame.code }}">
+        <img src="{{ url_for('static', filename='images/' + frame.code + '/corner.png') }}" alt="{{ frame.name }}">
+        <div style="text-align:center">{{ frame.name }}</div>
+      </div>
+      {% endfor %}
+    </div><br>
+
+    <label>Choose Mat Color (optional):</label><br>
+    <div id="matGallery">
+      <div class="mat-option" style="background: none;" data-color="None" title="No Mat"></div>
+      {% for mat in mats %}
+      <div class="mat-option" style="background-color: {{ mat.hex }};" data-color="{{ mat.hex }}" title="{{ mat.name }}"></div>
+      {% endfor %}
+    </div><br>
+
+    <label>Mat Thickness (px):</label>
+    <input type="number" name="mat_thickness" value="50"><br><br>
+
+    <button type="submit">Generate</button>
+  </form>
+
+  <h2>Previews:</h2>
+  <h3>Framed Artwork (No Room):</h3>
+  <img id="framed_artwork_img" src="" style="max-width: 400px;" alt="Framed Art Only"><br><br>
+
+  <h3>Room Previews:</h3>
+  <img id="preview_bedroom_img" src="" style="max-width: 400px;" alt="Bedroom Preview"><br><br>
+  <img id="preview_livingroom_img" src="" style="max-width: 400px;" alt="Living Room Preview"><br><br>
+  <img id="preview_studyroom_img" src="" style="max-width: 400px;" alt="Study Room Preview"><br><br>
+  <img id="preview_cafe_img" src="" style="max-width: 400px;" alt="Cafe  Preview"><br><br>
+  
+
+  <script>
+    const frameOptions = document.querySelectorAll('.frame-option');
+    const matOptions = document.querySelectorAll('.mat-option');
+
+    frameOptions.forEach(option => {
+      option.onclick = () => {
+        frameOptions.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        document.getElementById('frame_code').value = option.dataset.code;
+      };
+    });
+
+    matOptions.forEach(option => {
+      option.onclick = () => {
+        matOptions.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        document.getElementById('mat_color').value = option.dataset.color;
+      };
+    });
+
+    document.getElementById('uploadForm').onsubmit = async function (e) {
+      e.preventDefault();
+
+      if (!document.getElementById('frame_code').value) {
+        alert("Please select a frame.");
+        return;
+      }
+
+      const formData = new FormData(this);
+
+      const response = await fetch("/process", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (data.previews) {
+        for (let key in data.previews) {
+          const imgTag = document.getElementById(`${key}_img`);
+          if (imgTag) {
+            imgTag.src = data.previews[key] + "?t=" + new Date().getTime(); // cache-busting
+          }
+        }
+      } else {
+        alert("Something went wrong.");
+      }
+    };
+  </script>
+</body>
+</html>
