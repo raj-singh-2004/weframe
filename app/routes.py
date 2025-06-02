@@ -247,6 +247,9 @@ def recommend_frames():
     frames_only.sort(key=lambda x: x["score"], reverse=True)
     frames_with_mat.sort(key=lambda x: x["score"], reverse=True)
 
+    random.shuffle(frames_only)
+    random.shuffle(frames_with_mat)
+
     return jsonify({
         "frames_only": frames_only[:15],
         "frames_with_mat": frames_with_mat[:15]

@@ -272,7 +272,7 @@
     // const includeMat = document.getElementById("matToggle").checked;
     const formData = new FormData();
     formData.append("artwork_filename", uploadedFilename);
-    // formData.append("with_mat", includeMat ? "true" : "false");
+    // formData.append("with_mat", includeMaeeeeeeeeet ? "true" : "false");
 
     const res = await fetch("/recommend", {
       method: "POST",
@@ -284,10 +284,13 @@
     currentIndex = 0;
     renderRecommendations();
   });
-  document.getElementById("refreshBtn").addEventListener("click", () => {
-    currentIndex = (currentIndex + 5) % 15;
-    renderRecommendations();
-  });
+document.getElementById("refreshBtn").addEventListener("click", () => {
+  const list = recommendations[currentMode] || [];
+  currentIndex = (currentIndex + 5) % list.length;
+  renderRecommendations();
+});
+
+
   document.getElementById("matToggle").addEventListener("change", () => {
     currentMode = document.getElementById("matToggle").checked ? "frames_with_mat" : "frames_only";
     currentIndex = 0;
