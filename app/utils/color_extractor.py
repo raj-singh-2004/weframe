@@ -5,6 +5,8 @@ import colorsys
 from PIL import Image,ImageDraw
 import base64
 from io import BytesIO
+from numpy import dot
+from numpy.linalg import norm
 
 def create_color_swatch(colors,block_size=100):
     width=block_size*len(colors)
@@ -26,6 +28,7 @@ def create_color_swatch(colors,block_size=100):
 def extract_dominant_colors(image_path, k=5):
     img = cv2.imread(image_path)
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    
     img = cv2.resize(img, (200, 200))
     img = img.reshape((-1, 3))
 
@@ -78,3 +81,6 @@ def is_triadic(c1,c2):
     h1,_,_=rgb_to_hsv(c1)
     h2,_,_=rgb_to_hsv(c2)
     return abs((h1-h2+1)%1-1/3) <0.08 or abs((h1-h2+1)%1-2/3)<0.08
+
+def cosine_similarity(c1, c2):
+    return dot(c1, c2) / (norm(c1) * norm(c2) + 1e-6)

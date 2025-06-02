@@ -3,6 +3,7 @@ import pandas as pd
 import os
 import re
 from fractions import Fraction
+from color_extractor import extract_dominant_colors
 
 
 code_name=["10905","10908","10598","10593","84054","83464","140632","80298","140647","80301","80299",
@@ -42,12 +43,21 @@ for _,row in filtered.iterrows():
     added_codes.add(code)
     found_codes.add(code)
     frame_path=f"/static/images/{code}/square.png"
+    frame_corner_img=f"../static/images/{code}/corner.png"
+    
+    try:
+        dominant_color=extract_dominant_colors(frame_corner_img,1)[0]
+    
+    except Exception as e:
+        dominant_color=[0,0,0]
 
     metadata={
         'code':code,
         "name":row['name'],
         "face_width_inch":row['face_width_clean'],
         "frame_path":frame_path,
+        "dominant_color":dominant_color,
+
     }
     meta_data_list.append(metadata)
 missing=[code for code in code_name if code not in found_codes]

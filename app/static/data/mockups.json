@@ -1,0 +1,24 @@
+{
+    "mockups" : {
+        "bedroom_01_blank.jpeg": {
+            "output": "output/preview_bedroom.png",
+            "x1": 269, "y1": 67,     
+            "x2": 452, "y2": 150
+        },
+        "cafe_01_blank.png": {
+            "output": "output/preview_cafe.png",
+            "x1": 310, "y1": 219,
+            "x2": 430, "y2": 311
+        },
+        "livingroom_1_blank.png": {
+            "output": "output/preview_livingroom.png",
+            "x1": 280, "y1": 106,
+            "x2": 430, "y2": 180
+        },
+        "studyroom_02_blank.png": {
+            "output": "output/preview_studyroom.png",
+            "x1": 249, "y1": 123,
+            "x2": 409, "y2": 231
+        }
+    }
+}

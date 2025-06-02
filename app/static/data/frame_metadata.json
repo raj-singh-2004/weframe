@@ -4,247 +4,452 @@
             "code": "83384",
             "name": "Aston silver",
             "face_width_inch": 1.5,
-            "frame_path": "/static/images/83384/square.png"
+            "frame_path": "/static/images/83384/square.png",
+            "dominant_color": [
+                106,
+                101,
+                105
+            ]
         },
         {
             "code": "81020",
             "name": "Arena silver",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/81020/square.png"
+            "frame_path": "/static/images/81020/square.png",
+            "dominant_color": [
+                76,
+                72,
+                87
+            ]
         },
         {
             "code": "83383",
             "name": "Aston gold",
             "face_width_inch": 1.5,
-            "frame_path": "/static/images/83383/square.png"
+            "frame_path": "/static/images/83383/square.png",
+            "dominant_color": [
+                110,
+                94,
+                78
+            ]
         },
         {
             "code": "83450",
             "name": "Saxony",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/83450/square.png"
+            "frame_path": "/static/images/83450/square.png",
+            "dominant_color": [
+                102,
+                95,
+                104
+            ]
         },
         {
             "code": "84006",
             "name": "Jensen",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/84006/square.png"
+            "frame_path": "/static/images/84006/square.png",
+            "dominant_color": [
+                121,
+                115,
+                122
+            ]
         },
         {
             "code": "317602",
             "name": "kingston",
             "face_width_inch": 1.1875,
-            "frame_path": "/static/images/317602/square.png"
+            "frame_path": "/static/images/317602/square.png",
+            "dominant_color": [
+                110,
+                85,
+                84
+            ]
         },
         {
             "code": "81019",
             "name": "Arena gold",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/81019/square.png"
+            "frame_path": "/static/images/81019/square.png",
+            "dominant_color": [
+                88,
+                84,
+                99
+            ]
         },
         {
             "code": "83464",
             "name": "Walnut stained",
             "face_width_inch": 1.125,
-            "frame_path": "/static/images/83464/square.png"
+            "frame_path": "/static/images/83464/square.png",
+            "dominant_color": [
+                128,
+                97,
+                95
+            ]
         },
         {
             "code": "84054",
             "name": " walnut Dark slim ",
             "face_width_inch": 0.6875,
-            "frame_path": "/static/images/84054/square.png"
+            "frame_path": "/static/images/84054/square.png",
+            "dominant_color": [
+                59,
+                48,
+                51
+            ]
         },
         {
             "code": "80757",
             "name": "Midnight",
             "face_width_inch": 1.0,
-            "frame_path": "/static/images/80757/square.png"
+            "frame_path": "/static/images/80757/square.png",
+            "dominant_color": [
+                76,
+                73,
+                87
+            ]
         },
         {
             "code": "9842",
             "name": "silver square ",
             "face_width_inch": 0.75,
-            "frame_path": "/static/images/9842/square.png"
+            "frame_path": "/static/images/9842/square.png",
+            "dominant_color": [
+                215,
+                212,
+                219
+            ]
         },
         {
             "code": "9937",
             "name": "bronze ",
             "face_width_inch": 1.125,
-            "frame_path": "/static/images/9937/square.png"
+            "frame_path": "/static/images/9937/square.png",
+            "dominant_color": [
+                223,
+                201,
+                178
+            ]
         },
         {
             "code": "10676",
             "name": "antique silver",
             "face_width_inch": 1.25,
-            "frame_path": "/static/images/10676/square.png"
+            "frame_path": "/static/images/10676/square.png",
+            "dominant_color": [
+                180,
+                165,
+                157
+            ]
         },
         {
             "code": "10905",
             "name": "maple",
             "face_width_inch": 1.0,
-            "frame_path": "/static/images/10905/square.png"
+            "frame_path": "/static/images/10905/square.png",
+            "dominant_color": [
+                176,
+                148,
+                132
+            ]
         },
         {
             "code": "10908",
             "name": "natural wide",
             "face_width_inch": 1.5,
-            "frame_path": "/static/images/10908/square.png"
+            "frame_path": "/static/images/10908/square.png",
+            "dominant_color": [
+                194,
+                162,
+                128
+            ]
         },
         {
             "code": "78912",
             "name": "Heirloom",
             "face_width_inch": 1.0,
-            "frame_path": "/static/images/78912/square.png"
+            "frame_path": "/static/images/78912/square.png",
+            "dominant_color": [
+                73,
+                57,
+                67
+            ]
         },
         {
             "code": "80787",
             "name": "Ebony Shallow",
             "face_width_inch": 1.125,
-            "frame_path": "/static/images/80787/square.png"
+            "frame_path": "/static/images/80787/square.png",
+            "dominant_color": [
+                78,
+                73,
+                86
+            ]
         },
         {
             "code": "403235",
             "name": "Academie Gold ",
             "face_width_inch": 1.1875,
-            "frame_path": "/static/images/403235/square.png"
+            "frame_path": "/static/images/403235/square.png",
+            "dominant_color": [
+                184,
+                142,
+                91
+            ]
         },
         {
             "code": "403237",
             "name": "Academie Silver",
             "face_width_inch": 1.1875,
-            "frame_path": "/static/images/403237/square.png"
+            "frame_path": "/static/images/403237/square.png",
+            "dominant_color": [
+                179,
+                172,
+                171
+            ]
         },
         {
             "code": "140636",
             "name": "Modern blue",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/140636/square.png"
+            "frame_path": "/static/images/140636/square.png",
+            "dominant_color": [
+                79,
+                112,
+                193
+            ]
         },
         {
             "code": "140650",
             "name": "Modern green",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/140650/square.png"
+            "frame_path": "/static/images/140650/square.png",
+            "dominant_color": [
+                48,
+                116,
+                101
+            ]
         },
         {
             "code": "140634",
             "name": "Modern orange",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/140634/square.png"
+            "frame_path": "/static/images/140634/square.png",
+            "dominant_color": [
+                209,
+                81,
+                52
+            ]
         },
         {
             "code": "84141",
             "name": "White Barnwood",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/84141/square.png"
+            "frame_path": "/static/images/84141/square.png",
+            "dominant_color": [
+                198,
+                192,
+                196
+            ]
         },
         {
             "code": "84055",
             "name": "Modern brown",
             "face_width_inch": 0.75,
-            "frame_path": "/static/images/84055/square.png"
+            "frame_path": "/static/images/84055/square.png",
+            "dominant_color": [
+                78,
+                49,
+                51
+            ]
         },
         {
             "code": "79739",
             "name": "Oxford",
             "face_width_inch": 1.75,
-            "frame_path": "/static/images/79739/square.png"
+            "frame_path": "/static/images/79739/square.png",
+            "dominant_color": [
+                65,
+                62,
+                71
+            ]
         },
         {
             "code": "80298",
             "name": "Red Square",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/80298/square.png"
+            "frame_path": "/static/images/80298/square.png",
+            "dominant_color": [
+                173,
+                52,
+                61
+            ]
         },
         {
             "code": "80299",
             "name": "lemon Square",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/80299/square.png"
+            "frame_path": "/static/images/80299/square.png",
+            "dominant_color": [
+                221,
+                200,
+                57
+            ]
         },
         {
             "code": "80301",
             "name": "Blue Square",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/80301/square.png"
+            "frame_path": "/static/images/80301/square.png",
+            "dominant_color": [
+                31,
+                108,
+                127
+            ]
         },
         {
             "code": "80302",
             "name": "Purple Square",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/80302/square.png"
+            "frame_path": "/static/images/80302/square.png",
+            "dominant_color": [
+                106,
+                87,
+                169
+            ]
         },
         {
             "code": "83888",
             "name": "Gloss Cream",
             "face_width_inch": 1.25,
-            "frame_path": "/static/images/83888/square.png"
+            "frame_path": "/static/images/83888/square.png",
+            "dominant_color": [
+                215,
+                213,
+                213
+            ]
         },
         {
             "code": "83649",
             "name": "Chalk White",
             "face_width_inch": 1.0,
-            "frame_path": "/static/images/83649/square.png"
+            "frame_path": "/static/images/83649/square.png",
+            "dominant_color": [
+                206,
+                205,
+                205
+            ]
         },
         {
             "code": "10598",
             "name": " Cherry",
             "face_width_inch": 0.75,
-            "frame_path": "/static/images/10598/square.png"
+            "frame_path": "/static/images/10598/square.png",
+            "dominant_color": [
+                163,
+                110,
+                81
+            ]
         },
         {
             "code": "10593",
             "name": "natural",
             "face_width_inch": 0.75,
-            "frame_path": "/static/images/10593/square.png"
+            "frame_path": "/static/images/10593/square.png",
+            "dominant_color": [
+                206,
+                188,
+                168
+            ]
         },
         {
             "code": "140644",
             "name": "Baby Yellow",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/140644/square.png"
+            "frame_path": "/static/images/140644/square.png",
+            "dominant_color": [
+                208,
+                194,
+                161
+            ]
         },
         {
             "code": "140647",
             "name": "Tween Pink",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/140647/square.png"
+            "frame_path": "/static/images/140647/square.png",
+            "dominant_color": [
+                172,
+                92,
+                132
+            ]
         },
         {
             "code": "140642",
             "name": "Baby Green",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/140642/square.png"
+            "frame_path": "/static/images/140642/square.png",
+            "dominant_color": [
+                183,
+                189,
+                165
+            ]
         },
         {
             "code": "80922",
             "name": "Light Walnut ",
             "face_width_inch": 1.25,
-            "frame_path": "/static/images/80922/square.png"
+            "frame_path": "/static/images/80922/square.png",
+            "dominant_color": [
+                110,
+                97,
+                86
+            ]
         },
         {
             "code": "80920",
             "name": "Light Grey ",
             "face_width_inch": 1.25,
-            "frame_path": "/static/images/80920/square.png"
+            "frame_path": "/static/images/80920/square.png",
+            "dominant_color": [
+                186,
+                185,
+                183
+            ]
         },
         {
             "code": "80918",
             "name": "Mocha ",
             "face_width_inch": 0.75,
-            "frame_path": "/static/images/80918/square.png"
+            "frame_path": "/static/images/80918/square.png",
+            "dominant_color": [
+                98,
+                100,
+                102
+            ]
         },
         {
             "code": "140632",
             "name": "Confetti Yellow",
             "face_width_inch": 0.875,
-            "frame_path": "/static/images/140632/square.png"
+            "frame_path": "/static/images/140632/square.png",
+            "dominant_color": [
+                228,
+                176,
+                0
+            ]
         },
         {
             "code": "80919",
             "name": "Nordic Oak ",
             "face_width_inch": 1.25,
-            "frame_path": "/static/images/80919/square.png"
+            "frame_path": "/static/images/80919/square.png",
+            "dominant_color": [
+                223,
+                216,
+                200
+            ]
         }
     ]
 }

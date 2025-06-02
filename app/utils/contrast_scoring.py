@@ -2,7 +2,8 @@ from colorsys import rgb_to_hls
 from app.utils.color_extractor import (extract_dominant_colors,
                                        is_analogous,
                                        is_complementary,
-                                       is_triadic)
+                                       is_triadic,
+                                       cosine_similarity)
 import numpy as np
 
 
@@ -73,3 +74,12 @@ def calculate_advanced_contrast_score(image_path,frame_rgb):
 #     return round(score/len(dominant_colors),2)
 
 
+
+
+def calculate_contrast_between_colors(rgb1, rgb2):
+    
+    try:
+        similarity = cosine_similarity(rgb1, rgb2)
+        return 1 - similarity  # higher is more contrast
+    except:
+        return 0.0  # fallback for invalid inputs

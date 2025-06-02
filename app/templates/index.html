@@ -23,13 +23,24 @@
       height: 40px;
       border-radius: 4px;
     }
+    #recommendGallery img {
+      width: 100px;
+      height: 100px;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .toggle {
+      display: inline-block;
+      margin-left: 10px;
+    }
   </style>
 </head>
 <body>
   <h1>Upload Artwork and Choose Frame</h1>
   <form id="uploadForm" enctype="multipart/form-data">
     <label>Upload Image:</label>
-    <input type="file" name="artwork" required><br><br>
+    <input type="file" name="artwork" id="artworkInput" required><br><br>
+    <input type="hidden" id="artwork_filename" name="artwork_filename">
 
     <input type="hidden" name="frame_code" id="frame_code">
     <input type="hidden" name="mat_color" id="mat_color">
@@ -57,7 +68,7 @@
 
     <button type="submit">Generate</button>
   </form>
-
+ 
   <h2>Previews:</h2>
   <h3>Framed Artwork (No Room):</h3>
   <img id="framed_artwork_img" src="" style="max-width: 400px;" alt="Framed Art Only"><br><br>
@@ -67,9 +78,37 @@
   <img id="preview_livingroom_img" src="" style="max-width: 400px;" alt="Living Room Preview"><br><br>
   <img id="preview_studyroom_img" src="" style="max-width: 400px;" alt="Study Room Preview"><br><br>
   <img id="preview_cafe_img" src="" style="max-width: 400px;" alt="Cafe  Preview"><br><br>
-  
+   <h2>AI Recommendation</h2>
+  <button id="recommendBtn">AI Recommend</button>
+<button id="refreshBtn">🔁 More Suggestions</button>
+<label><input type="checkbox" id="matToggle"> Include Mat</label>
+<div id="recommendGallery"></div>
 
+  <br><hr><br>
+
+
+<!-- 
   <script>
+    let uploadedFilename = "";
+    document.getElementById("artworkInput").addEventListener("change", async function () {
+      const file = this.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append("artwork", file);
+
+      const res = await fetch("/upload-artwork", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await res.json();
+      if (data.filename) {
+        uploadedFilename = data.filename;
+        document.getElementById("artwork_filename").value = uploadedFilename;
+        console.log("Artwork saved:", uploadedFilename);
+      }
+    });
     const frameOptions = document.querySelectorAll('.frame-option');
     const matOptions = document.querySelectorAll('.mat-option');
 
@@ -117,6 +156,186 @@
         alert("Something went wrong.");
       }
     };
-  </script>
+    document.getElementById('recommendBtn').onclick = async function () {
+      if (!uploadedFilename) {
+        alert("Please upload an artwork first.");
+        return;
+      }
+
+      const includeMat = document.getElementById("matToggle").checked;
+      const formData = new FormData();
+      formData.append("artwork_filename", uploadedFilename);
+      formData.append("with_mat", includeMat ? "true" : "false");
+
+      const response = await fetch("/recommend", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+      const container = document.getElementById("recommendGallery");
+      container.innerHTML = "";
+
+      data.recommendations.forEach(rec => {
+        const img = document.createElement("img");
+        img.src =   rec.frame_path + "?t=" + new Date().getTime();
+        img.title = "Click to Apply";
+
+        img.onclick = () => {
+          document.getElementById("frame_code").value = rec.frame_code;
+          if (rec.mat_recommendations && rec.mat_recommendations.length > 0) {
+            document.getElementById("mat_color").value = rec.mat_recommendations[0].mat_color;
+          } else {
+            document.getElementById("mat_color").value = "None";
+          }
+          document.getElementById("uploadForm").dispatchEvent(new Event("submit"));
+        };
+
+        container.appendChild(img);
+      });
+    };
+  </script> -->
+
+  <script>
+  let uploadedFilename = "";
+  let recommendations = { frames_only: [], frames_with_mat: [] };
+  let currentIndex = 0;
+  let currentMode = "frames_only";
+  // STEP 1: Upload artwork and save filename immediately
+  document.getElementById("artworkInput").addEventListener("change", async function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("artwork", file);
+
+    const res = await fetch("/upload-artwork", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+    if (data.filename) {
+      uploadedFilename = data.filename;
+      document.getElementById("artwork_filename").value = uploadedFilename;
+      console.log("Artwork uploaded:", uploadedFilename);
+    }
+  });
+
+  // STEP 2: Frame selection logic
+  document.querySelectorAll('.frame-option').forEach(option => {
+    option.onclick = () => {
+      document.querySelectorAll('.frame-option').forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+      document.getElementById('frame_code').value = option.dataset.code;
+    };
+  });
+
+  // STEP 3: Mat selection logic
+  document.querySelectorAll('.mat-option').forEach(option => {
+    option.onclick = () => {
+      document.querySelectorAll('.mat-option').forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+      document.getElementById('mat_color').value = option.dataset.color;
+    };
+  });
+
+  // STEP 4: "Generate" Button – Frame + Mat preview
+  document.getElementById('uploadForm').onsubmit = async function (e) {
+    e.preventDefault();
+    if (!uploadedFilename || !document.getElementById('frame_code').value) {
+      alert("Please upload artwork and select a frame.");
+      return;
+    }
+
+    const formData = new FormData(this);
+    const res = await fetch("/process", { method: "POST", body: formData });
+    const data = await res.json();
+
+    if (data.previews) {
+      for (let key in data.previews) {
+        const imgTag = document.getElementById(`${key}_img`);
+        if (imgTag) imgTag.src = data.previews[key] + "?t=" + new Date().getTime();
+      }
+    } else {
+      alert("Something went wrong generating preview.");
+    }
+  };
+
+  // STEP 5: "AI Recommendation" button
+  document.getElementById("recommendBtn").addEventListener("click", async function () {
+    if (!uploadedFilename) {
+      alert("Please upload artwork first.");
+      return;
+    }
+
+    // const includeMat = document.getElementById("matToggle").checked;
+    const formData = new FormData();
+    formData.append("artwork_filename", uploadedFilename);
+    // formData.append("with_mat", includeMat ? "true" : "false");
+
+    const res = await fetch("/recommend", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+    recommendations = data;
+    currentIndex = 0;
+    renderRecommendations();
+  });
+  document.getElementById("refreshBtn").addEventListener("click", () => {
+    currentIndex = (currentIndex + 5) % 15;
+    renderRecommendations();
+  });
+  document.getElementById("matToggle").addEventListener("change", () => {
+    currentMode = document.getElementById("matToggle").checked ? "frames_with_mat" : "frames_only";
+    currentIndex = 0;
+    renderRecommendations();
+  });
+  function renderRecommendations() {
+    // const includeMat = document.getElementById("matToggle").checked;
+    const list = recommendations[currentMode] || [];
+    // const list = includeMat ? recommendations.frames_with_mat : recommendations.frames_only;
+    const container = document.getElementById("recommendGallery");
+    container.innerHTML = "";
+
+    const slice = list.slice(currentIndex, currentIndex + 5);
+    slice.forEach(rec => {
+      const img = document.createElement("img");
+      img.src = rec.result_path + "?t=" + new Date().getTime();
+      // img.title = `Score: ${rec.score}`;
+      img.onclick = () => {
+        document.getElementById("frame_code").value = rec.frame_code;
+        document.getElementById("mat_color").value = rec.mat_color || "None";
+        document.getElementById("uploadForm").dispatchEvent(new Event("submit"));
+      };
+      container.appendChild(img);
+    });
+  }
+  //   const container = document.getElementById("recommendGallery");
+  //   container.innerHTML = "";
+
+  //   data.recommendations.forEach(rec => {
+  //     const img = document.createElement("img");
+  //     img.src = rec.frame_image + "?t=" + new Date().getTime();  // overlayed artwork
+  //     // img.title = `Score: ${rec.score}`;
+
+  //     img.onclick = () => {
+  //       document.getElementById("frame_code").value = rec.frame_code;
+  //       document.getElementById("mat_color").value = rec.mat_color || "None";
+  //       document.getElementById("uploadForm").dispatchEvent(new Event("submit"));
+  //     };
+
+  //     container.appendChild(img);
+  //   });
+  // };
+
+  // // STEP 6: Refresh AI Recommendations
+  // document.getElementById("refreshBtn").onclick = () => {
+  //   document.getElementById("recommendBtn").click();
+  // };
+</script>
+
 </body>
 </html>
