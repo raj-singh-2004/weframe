@@ -1,5 +1,5 @@
 import os
-os.environ["OPENBLAS_NUM_THREADS"] = "4"
+
 from flask import Flask,request,jsonify,render_template
 from app.utils.color_extractor import (extract_dominant_colors,
                                        get_complementary_color,
@@ -14,7 +14,7 @@ from app.utils.contrast_scoring import calculate_contrast_between_colors
 import os
 import random
 from werkzeug.utils import secure_filename
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 import json
 from PIL import Image
 
@@ -24,6 +24,13 @@ app=Flask(__name__)
 
 UPLOAD_FOLDER="app/static/uploads"
 os.makedirs(UPLOAD_FOLDER,exist_ok=True)
+
+
+def compute_combo(frame, frame_rgb, frame_score, mat_hex,artwork_path):
+        mat_rgb = tuple(int(mat_hex.lstrip("#")[i:i+2], 16) for i in (0, 2, 4))
+        mat_score = calculate_advanced_contrast_score(artwork_path, mat_rgb)["final_score"]
+        cross_score = calculate_contrast_between_colors(mat_rgb, frame_rgb)
+        return (frame, mat_hex, round((frame_score + mat_score + cross_score) / 3, 3))
 
 @app.route("/",methods=["GET","POST"])
 def index():
@@ -320,13 +327,9 @@ def recommend_frames():
     frame_scores = []
     all_mat_scores = []
 
-    def compute_combo(frame, frame_rgb, frame_score, mat_hex):
-        mat_rgb = tuple(int(mat_hex.lstrip("#")[i:i+2], 16) for i in (0, 2, 4))
-        mat_score = calculate_advanced_contrast_score(artwork_path, mat_rgb)["final_score"]
-        cross_score = calculate_contrast_between_colors(mat_rgb, frame_rgb)
-        return (frame, mat_hex, round((frame_score + mat_score + cross_score) / 3, 3))
+    
 
-    with ThreadPoolExecutor() as executor:
+    with ProcessPoolExecutor() as executor:
         mat_futures = []
 
         for frame in all_frames:
@@ -335,7 +338,7 @@ def recommend_frames():
             frame_scores.append((frame, frame_score))
 
             for mat_hex in mat_colors:
-                mat_futures.append(executor.submit(compute_combo, frame, frame_rgb, frame_score, mat_hex))
+                mat_futures.append(executor.submit(compute_combo, frame, frame_rgb, frame_score, mat_hex,artwork_path))
 
         for future in mat_futures:
             all_mat_scores.append(future.result())
