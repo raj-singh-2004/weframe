@@ -96,35 +96,84 @@
     }
 
     #recommendGallery {
-      display: flex;
+
       justify-content: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 35px;
       padding: 20px;
-      background-color: #f6f6f6;
+      background-color: antiquewhite;
       border-radius: 10px;
       margin: 20px auto;
       max-width: 95%;
+      border: 1px solid;
     }
 
     #recommendGallery img {
       width: 200px;
-      height:200px;
+      height: 200px;
       margin: 10px;
       cursor: pointer;
     }
 
-    .recommend-card{
-      border:1px solid;
+    .recommend-card {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 220px;
+      padding: 10px;
+      text-align: center;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
     }
+
+    .recommend-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    }
+
+
+
     .toggle {
       display: inline-block;
       margin-left: 10px;
+    }
+
+    .recommendation-section {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .recommend-trigger {
+      display: inline-flex;
+      gap: 30px;
+    }
+
+    .recommend-trigger button {
+      padding: 15px;
+      background: antiquewhite;
+
+      border: 2px solid;
+      font-size: medium;
+      border-radius: 16px;
+    }
+
+    .recommend-card button {
+      padding: 6px;
+      width: 100px;
+      border: 1px solid;
+      border-radius: 15px;
+      background: antiquewhite;
+
+      font-size: medium;
     }
   </style>
 </head>
 
 <body>
+  <a href="/wishlist" target="_blank">
+    <button style="padding: 10px 20px;">📁 View Wishlist</button>
+  </a>
+
   <div style="padding: 7px;margin: 12px;text-align: center;border: solid;">
     <h1>Upload Artwork and Choose Frame</h1>
   </div>
@@ -141,7 +190,8 @@
                 style="    border: 2px solid #2f2727;display: inline-block;padding: 9px 25px;cursor: pointer;"
                 name="artwork" id="artworkInput" required><br><br></div>
             <div style="text-align: center; margin-top: 20px;">
-              <button style="padding: 15px 25px; font-size: 16px;" type="submit">Generate</button>
+              <button style="padding: 15px 25px; font-size: 16px; border-radius:12px;background-color: antiquewhite;"
+                type="submit">Generate</button>
             </div>
           </div>
 
@@ -178,8 +228,10 @@
           <div style=" text-align: center; padding:30px;">
             <label style="font-weight: bold; font-size: large;">Mat Thickness (px):</label>
             <input type="number" name="mat_thickness" style="width: 35px; padding:7px;" value="50"><br><br>
-
-
+          </div>
+          <div class="artwork-option">
+            <input type="checkbox" id="floatOnMat" name="float_on_mat"><label style=" padding: 5px; font-size: large;">Float On Mat</label>
+            <input type="checkbox" id="liftedOption" name="lifted_option"><label style=" padding: 5px; font-size: large;">Lifted</label>
 
           </div>
         </div>
@@ -189,15 +241,7 @@
     </form>
   </div>
   <div id="previewSection" style="display:none;border:1px solid; text-align:center;">
-    <!-- <h2>Previews:</h2> -->
-    <!-- <h3>Framed Artwork (No Room):</h3>
-    <img id="framed_artwork_img" src="" style="max-width: 400px;" alt="Framed Art Only"><br><br>
 
-    <h3>Room Previews:</h3>
-    <img id="preview_bedroom_img" src="" style="max-width: 400px;" alt="Bedroom Preview"><br><br>
-    <img id="preview_livingroom_img" src="" style="max-width: 400px;" alt="Living Room Preview"><br><br>
-    <img id="preview_studyroom_img" src="" style="max-width: 400px;" alt="Study Room Preview"><br><br>
-    <img id="preview_cafe_img" src="" style="max-width: 400px;" alt="Cafe  Preview"><br><br> -->
     <h2>Preview Gallery</h2>
     <!-- Hidden images used by gallery -->
     <img id="framed_artwork_img" style="display:none;">
@@ -212,15 +256,18 @@
       <button id="nextPreview" style="position: absolute; right: -60px; top: 40%; z-index: 10;">⟩</button>
     </div>
   </div>
-  <h2>AI Recommendation</h2>
-  <button id="recommendBtn" style="padding: 15px;">AI Recommend</button>
-  <button id="refreshBtn" style="padding: 15px;">🔁 More Suggestions</button>
-  <label style="font-size: x-large;"><input type="checkbox" id="matToggle"> Include Mat</label>
-  <div id="recommendGallery"></div>
+  <div class="recommendation-section">
+    <h2>AI Recommendation</h2>
+    <div class="recommend-trigger">
+      <button id="recommendBtn">AI Recommend</button>
+      <button id="refreshBtn">🔁 More Suggestions</button>
+      <label style="font-size: x-large; padding: 12px;"><input type="checkbox" id="matToggle"> Include Mat</label>
+    </div>
+    <div id="recommendGallery" style="display:None"></div>
 
-  <br>
-  <hr><br>
-
+    <br>
+    <hr><br>
+  </div>
 
   <!-- 
   <script>
@@ -475,12 +522,31 @@
         img.src = rec.result_path + "?t=" + new Date().getTime();
         // img.title = `Score: ${rec.score}`;
         img.alt = "Recommended Frame";
+        const details = document.createElement("div");
+        details.style.padding = "5px";
+        if (!rec.mat_name) {
+          details.innerHTML = `
+      <p style="margin: 10px 0;"><strong>Frame:</strong> ${rec.frame_name}</p>
+      
+      <button class="save-btn" data-path="${rec.result_path}" data-frame="${rec.frame_name}" data-mat="${rec.mat_name || 'None'}">Save</button>
 
-        // const label = document.createElement("span");
-        // label.textContent = rec.mat_color ? "With Mat" : "No Mat";
+    `;
+        }
+        else {
+          details.innerHTML = `
+      <p style="margin: 10px 0;"><strong>Frame:</strong> ${rec.frame_name}</p>
+      <p style="margin: 10px 0;"><strong>Mat:</strong> ${rec.mat_name || "None"}</p>
+      <button class="save-btn" data-path="${rec.result_path}" data-frame="${rec.frame_name}" data-mat="${rec.mat_name || 'None'}">Save</button>
+
+    `;
+        }
+
+
+
 
         card.appendChild(img);
-       
+        card.appendChild(details);
+
 
         card.onclick = () => {
           document.getElementById("frame_code").value = rec.frame_code;
@@ -488,7 +554,7 @@
           document.getElementById("uploadForm").dispatchEvent(new Event("submit"));
         };
         container.appendChild(card);
-        
+        document.getElementById("recommendGallery").style.display = "flex";
       });
     }
     //   const container = document.getElementById("recommendGallery");
@@ -513,6 +579,28 @@
     // document.getElementById("refreshBtn").onclick = () => {
     //   document.getElementById("recommendBtn").click();
     // };
+
+    document.addEventListener("click", function (e) {
+      if (e.target.classList.contains("save-btn")) {
+        e.stopPropagation();
+        e.preventDefault();
+
+        const path = e.target.dataset.path;
+        const frame = e.target.dataset.frame;
+        const mat = e.target.dataset.mat;
+
+        let saved = JSON.parse(localStorage.getItem("wishlist") || "[]");
+
+        if (!saved.some(item => item.path === path)) {
+          saved.push({ path, frame, mat })
+          localStorage.setItem("wishlist", JSON.stringify(saved));
+          alert("Saved to wishlist");
+        } else {
+          alert("Already Saved")
+
+        }
+      }
+    });
   </script>
 
 </body>

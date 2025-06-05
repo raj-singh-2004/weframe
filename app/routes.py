@@ -66,6 +66,11 @@ def process_artwork():
     selected_code=request.form['frame_code']
     mat_color=request.form.get("mat_color",None)
     mat_thickness=int(request.form.get('mat_thickness',50))
+    float_on_mat = 'float_on_mat' in request.form
+    lifted_option = 'lifted_option' in request.form
+
+    print(float_on_mat)
+    print(lifted_option)
 
     with open("app/static/data/frame_metadata.json","r") as f:
         frames=json.load(f)['frames']
@@ -86,7 +91,9 @@ def process_artwork():
         frame_path=frame_path,
         mat_color=None if mat_color == "None" else mat_color,
         mat_thickness=mat_thickness,
-        face_width=face_width
+        face_width=face_width,
+        float_on_mat=float_on_mat,  
+        lifted=lifted_option
     )
 
     result_path=os.path.join(UPLOAD_FOLDER,"result.png")
@@ -317,11 +324,34 @@ def recommend_frames():
     with open("app/static/data/frame_metadata.json", "r") as f:
         all_frames = json.load(f)["frames"]
 
-    mat_colors = [
-        "#FDF9E5", "#FEF9D4", "#FEEABD", "#D5DAC0", "#C0D0DA", "#455EA1",
-        "#A1A1A1", "#858585", "#F7F7F7", "#FFD478", "#FFDFD8", "#CD4343",
-        "#F7C760", "#227429", "#EF5A00", "#7E4795", "#FFFFFF", "#000000"
-    ]
+    MAT_COLOR_NAMES = {
+    "#FDF9E5": "Warm White",
+    "#FEF9D4": "Buff",
+    "#FEEABD": "Cream",
+    "#D5DAC0": "Spring Green",
+    "#C0D0DA": "Blue Jay",
+    "#455EA1": "Royal Blue",
+    "#A1A1A1": "Soft Gray",
+    "#858585": "Dark Grey",
+    "#F7F7F7": "Light Silver",
+    "#FFD478": "Light Gold",
+    "#FFDFD8": "Ice Pink",
+    "#CD4343": "Red",
+    "#F7C760": "Yellow",
+    "#227429": "Green",
+    "#EF5A00": "Orange",
+    "#7E4795": "Purple",
+    "#FFFFFF": "White",
+    "#000000": "Black",
+    }
+
+    mat_colors=MAT_COLOR_NAMES.keys()
+
+    # mat_colors = [
+    #     "#FDF9E5", "#FEF9D4", "#FEEABD", "#D5DAC0", "#C0D0DA", "#455EA1",
+    #     "#A1A1A1", "#858585", "#F7F7F7", "#FFD478", "#FFDFD8", "#CD4343",
+    #     "#F7C760", "#227429", "#EF5A00", "#7E4795", "#FFFFFF", "#000000"
+    # ]
 
     frames_only = []
     frames_with_mat = []
@@ -363,12 +393,13 @@ def recommend_frames():
         img = overlay_artwork_on_frame(
             artwork_path=artwork_path,
             frame_path=frame_path,
-            face_width=frame.get("face_width_inch", 1.0)
+            face_width=frame.get("face_width_inch", 1.0),
         )
         path = os.path.join(UPLOAD_FOLDER, f"rec_{frame['code']}_frame.png")
         img.save(path)
         frames_only.append({
             "frame_code": frame["code"],
+            "frame_name":frame['name'],
             "result_path": "/" + path.replace("app/", ""),
             "mat_color": None,
             "score": round(score, 3)
@@ -381,14 +412,18 @@ def recommend_frames():
             frame_path=frame_path,
             face_width=frame.get("face_width_inch", 1.0),
             mat_color=mat_color,
-            mat_thickness=50
+            mat_thickness=50,
+            float_on_mat=True,  
+            lifted=True
         )
         path = os.path.join(UPLOAD_FOLDER, f"rec_mat_{frame['code']}_{random.randint(1000,9999)}.png")
         img.save(path)
         frames_with_mat.append({
             "frame_code": frame["code"],
+            "frame_name":frame['name'],
             "result_path": "/" + path.replace("app/", ""),
             "mat_color": mat_color,
+            "mat_name": MAT_COLOR_NAMES.get(mat_color, "Unknown"),
             "score": round(score, 3)
         })
 
@@ -410,3 +445,7 @@ def upload_artwork_file():
     path = os.path.join(UPLOAD_FOLDER, filename)
     image.save(path)
     return jsonify({"filename": filename})
+
+@app.route('/wishlist')
+def show_wishlist():
+    return render_template('wishlist.html')

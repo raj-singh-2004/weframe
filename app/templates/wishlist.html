@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Saved Wishlist</title>
+</head>
+<body>
+  <h1>My Saved Frames</h1>
+  <div id="wishlistContainer" style="display: flex; flex-wrap: wrap; gap: 20px;"></div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("wishlist") || "[]");
+    const container = document.getElementById("wishlistContainer");
+
+    if (data.length === 0) {
+      container.innerHTML = "<p>No items saved yet.</p>";
+    } else {
+      data.forEach(item => {
+        const div = document.createElement("div");
+        div.style.border = "1px solid #ccc";
+        div.style.padding = "10px";
+        div.style.textAlign = "center";
+
+        div.innerHTML = `
+          <img src="${item.path}" style="width:200px;height:200px;"><br>
+          <strong>Frame:</strong> ${item.frame}<br>
+          <strong>Mat:</strong> ${item.mat}<br>
+        `;
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
