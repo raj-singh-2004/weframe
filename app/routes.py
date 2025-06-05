@@ -12,6 +12,7 @@ from app.utils.contrast_scoring import calculate_advanced_contrast_score
 from app.utils.frame_overlay import overlay_artwork_on_frame
 from app.utils.contrast_scoring import calculate_contrast_between_colors
 import os
+import time
 import random
 from werkzeug.utils import secure_filename
 from concurrent.futures import ProcessPoolExecutor
@@ -328,7 +329,7 @@ def recommend_frames():
     all_mat_scores = []
 
     
-
+    start=time.time()
     with ProcessPoolExecutor() as executor:
         mat_futures = []
 
@@ -344,7 +345,7 @@ def recommend_frames():
             all_mat_scores.append(future.result())
 
     # Top 15 frame-only
-    top_frames = sorted(frame_scores, key=lambda x: x[1], reverse=True)[:15]
+    top_frames = sorted(frame_scores, key=lambda x: x[1], reverse=True)[:105]
 
     # Top 15 frame+mat with diverse mat colors
     seen = set()
@@ -393,6 +394,8 @@ def recommend_frames():
 
     random.shuffle(frames_only)
     random.shuffle(frames_with_mat)
+    end=time.time()
+    print(f"Time Taken: {end-start}s")
 
     return jsonify({
         "frames_only": frames_only,

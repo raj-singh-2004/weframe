@@ -467,7 +467,7 @@
       const container = document.getElementById("recommendGallery");
       container.innerHTML = "";
 
-      const slice = list.slice(currentIndex, currentIndex + 5);
+      const slice = list.slice(currentIndex, currentIndex + 15);
       slice.forEach(rec => {
         const card = document.createElement("div");
         card.className = "recommend-card";
