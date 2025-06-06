@@ -35,27 +35,17 @@ def overlay_artwork_on_frame(artwork_path,frame_path,face_width=1.0,frame_code='
         mat = Image.new("RGBA", (safe_width, safe_height), mat_color)
         if float_on_mat:
             print("float_on_mat here")
-            float_margin = 20  # pixels of space on all sides
-            float_size = base_artwork_size - 2 * float_margin
-            artwork_floating = artwork.resize((float_size, float_size))
-            # float_width = artwork_to_place.width - 2 * float_margin
-            # float_height = artwork_to_place.height - 2 * float_margin
-            # artwork_floating = artwork_to_place.resize((float_width, float_height), Image.LANCZOS)
-
-            # create transparent layer to center the floating artwork
-            float_canvas = Image.new("RGBA", artwork_to_place.size, (0, 0, 0, 0))
-            paste_position = (float_margin, float_margin)
-            float_canvas.paste(artwork_floating, paste_position)
-
-            artwork_to_place = float_canvas
+            float_border = Image.new("RGBA", (artwork_size + 2 * float_padding, artwork_size + 2 * float_padding), (0,0,0,0))
+            float_border.paste(artwork_resized, (float_padding, float_padding))
+            artwork_to_place = float_border
         else:
             artwork_to_place = artwork_resized
         
         if lifted:
             print("Lifted here")
             shadow = Image.new("RGBA", artwork_to_place.size, (0, 0, 0, 120))
-            shadow = shadow.filter(ImageFilter.GaussianBlur(radius=6))
-            shadow_offset = (mat_thickness + 7, mat_thickness + 7)
+            shadow = shadow.filter(ImageFilter.GaussianBlur(radius=3))
+            shadow_offset = (mat_thickness + 4, mat_thickness + 4)
             mat.paste(shadow, shadow_offset, shadow)
 
         mat.paste(artwork_to_place, (mat_thickness, mat_thickness), artwork_to_place)
@@ -67,10 +57,7 @@ def overlay_artwork_on_frame(artwork_path,frame_path,face_width=1.0,frame_code='
         output_path=os.path.join(output_folder,f'frame_{frame_code}.png')  
 
     frame.paste(combined,(safe_x0,safe_y0),combined)
-    # frame.show()
-    
-    # frame.save(output_path)
-    # print(f"Frame saved to {output_path}")
+  
     return frame
 
 if __name__=="__main__":
