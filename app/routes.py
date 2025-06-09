@@ -413,8 +413,6 @@ def recommend_frames():
             face_width=frame.get("face_width_inch", 1.0),
             mat_color=mat_color,
             mat_thickness=50,
-            float_on_mat=True,  
-            lifted=True
         )
         path = os.path.join(UPLOAD_FOLDER, f"rec_mat_{frame['code']}_{random.randint(1000,9999)}.png")
         img.save(path)
