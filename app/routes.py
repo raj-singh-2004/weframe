@@ -1,449 +1,155 @@
 import os
-
-from flask import Flask,request,jsonify,render_template
-from app.utils.color_extractor import (extract_dominant_colors,
-                                       get_complementary_color,
-                                       get_analogous_colors,
-                                       get_triadic_colors,
-                                       create_color_swatch,
-                                       get_color_distance,
-                                       )
-from app.utils.contrast_scoring import calculate_advanced_contrast_score
-from app.utils.frame_overlay import overlay_artwork_on_frame
-from app.utils.contrast_scoring import calculate_contrast_between_colors
-import os
+import json
 import time
-import random
+import requests
+import tempfile
+from io import BytesIO
+from PIL import Image
+from flask import Flask, request, jsonify
 from werkzeug.utils import secure_filename
 from concurrent.futures import ProcessPoolExecutor
-import json
-from PIL import Image
 
+from app.utils.contrast_scoring import (
+    calculate_advanced_contrast_score,
+    calculate_contrast_between_colors
+)
+from app.utils.color_extractor import extract_dominant_colors
 
-app=Flask(__name__)
+app = Flask(__name__)
+UPLOAD_FOLDER = "app/static/uploads"
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-
-UPLOAD_FOLDER="app/static/uploads"
-os.makedirs(UPLOAD_FOLDER,exist_ok=True)
-
-
-def compute_combo(frame, frame_rgb, frame_score, mat_hex,artwork_path):
-        mat_rgb = tuple(int(mat_hex.lstrip("#")[i:i+2], 16) for i in (0, 2, 4))
-        mat_score = calculate_advanced_contrast_score(artwork_path, mat_rgb)["final_score"]
-        cross_score = calculate_contrast_between_colors(mat_rgb, frame_rgb)
-        return (frame, mat_hex, round((frame_score + mat_score + cross_score) / 3, 3))
-
-@app.route("/",methods=["GET","POST"])
-def index():
-    with open("app/static/data/frame_metadata.json","r") as f:
-        metadata=json.load(f)['frames']
-
-        mat_colors = [
-        {"name": "Warm white", "hex": "#FDF9E5"},
-        {"name": "Buff", "hex": "#FEF9D4"},
-        {"name": "Cream", "hex": "#FEEABD"},
-        {"name": "Spring Green", "hex": "#D5DAC0"},
-        {"name": "Blue Jay", "hex": "#C0D0DA"},
-        {"name": "Royal Blue", "hex": "#455EA1"},
-        {"name": "Soft Gray", "hex": "#A1A1A1"},
-        {"name": "Dark Grey", "hex": "#858585"},
-        {"name": "Light Silver", "hex": "#F7F7F7"},
-        {"name": "Light Gold", "hex": "#FFD478"},
-        {"name": "Ice Pink", "hex": "#FFDFD8"},
-        {"name": "Red", "hex": "#CD4343"},
-        {"name": "Yellow", "hex": "#F7C760"},
-        {"name": "Green", "hex": "#227429"},
-        {"name": "Orange", "hex": "#EF5A00"},
-        {"name": "Purple", "hex": "#7E4795"},
-        {"name": "White", "hex": "#FFFFFF"},
-        {"name": "Black", "hex": "#000000"},
-    ]
-    return render_template("index.html",frames=metadata,mats=mat_colors)
-
-@app.route("/process",methods=["POST"])
-def process_artwork():
-    image=request.files['artwork']
-    selected_code=request.form['frame_code']
-    mat_color=request.form.get("mat_color",None)
-    mat_thickness=int(request.form.get('mat_thickness',50))
-    float_on_mat = 'float_on_mat' in request.form
-    lifted_option = 'lifted_option' in request.form
-
-    print(float_on_mat)
-    print(lifted_option)
-
-    with open("app/static/data/frame_metadata.json","r") as f:
-        frames=json.load(f)['frames']
-    
-    frame=next((f for f in frames if f["code"]==selected_code),None)
-    if not frame:
-        return jsonify({"error":"Frame code not found"}),404
-
-    frame_path="app"+frame["frame_path"]
-    face_width=frame["face_width_inch"]
-
-    filename = secure_filename(image.filename)
-    image_path = os.path.join(UPLOAD_FOLDER, filename)
-    image.save(image_path)
-
-    result = overlay_artwork_on_frame(
-        artwork_path=image_path,
-        frame_path=frame_path,
-        mat_color=None if mat_color == "None" else mat_color,
-        mat_thickness=mat_thickness,
-        face_width=face_width,
-        float_on_mat=float_on_mat,  
-        lifted=lifted_option
-    )
-
-    result_path=os.path.join(UPLOAD_FOLDER,"result.png")
-    result.save(result_path)
-
-    # mockups=[
-    #     ('bedroom_01_blank.jpeg',"output/preview_bedroom.png"),
-    #     ('cafe_01_blank.png',"output/preview_cafe.png"),
-    #     ('livingroom_1_blank.png',"output/preview_livingroom.png"),
-    #     ('studyroom_01_blank.png',"output/preview_studyroom.png"),
-    # ]
-
-    with open("app/static/data/mockups.json") as f:
-        mockups=json.load(f)["mockups"]
-
-    art_img=Image.open(result_path).convert("RGBA")
-    preview_urls={}
-
-    for mockup_file,config  in mockups.items():
-        bg_path=f"app/static/mockups_720/{mockup_file}"
-        bg_img=Image.open(bg_path).convert("RGBA")
-
-        target_w = config["x2"] - config["x1"]
-        scale = target_w / art_img.width
-        target_h = int(art_img.height * scale)
-        art_resized = art_img.resize((target_w, target_h), Image.LANCZOS)
-
-        # x=(bg_img.width-art_resized.width)//2
-        # y=(bg_img.height-art_resized.height)//2
-
-        bg_img.paste(art_resized,(config["x1"], config["y1"]),mask=art_resized)
-
-        output_path = f"app/static/uploads/{config['output']}"
-        os.makedirs(os.path.dirname(output_path), exist_ok=True)
-        bg_img.save(output_path)
-
-        key = config['output'].split('/')[-1].split('.')[0]
-        preview_urls[key] = f"/static/uploads/{config['output']}"
-    preview_urls["framed_artwork"] = "/static/uploads/result.png"
-    return jsonify({"previews": preview_urls,"filename":filename})
-
-@app.route("/extract-colors",methods=['POST'])
-def extract_colors():
-    if 'image' not in request.files:
-        return jsonify({'error':'No image uploads'}),400
-    
-    image=request.files['image']
-    filename=secure_filename(image.filename)
-    filepath=os.path.join("uploads",filename)
-    os.makedirs('uploads',exist_ok=True)
-    image.save(filepath)
-
-    dominant_colors=extract_dominant_colors(filepath)
-    complementary=[get_complementary_color(c) for c in dominant_colors]
-    analogous=[get_analogous_colors(c) for c in dominant_colors]
-    triadic=[get_triadic_colors(c) for c in dominant_colors]
-    swatch_base64=create_color_swatch(dominant_colors)
-    
-
-    os.remove(filepath)
-
-    return jsonify({"dominant_colors":dominant_colors,
-                    "complementary_colors":complementary,
-                    "analogous_color":analogous,
-                    "triadic_colors":triadic,
-                    "swatch_base64":swatch_base64
-                    })
-
-
-@app.route("/score-contrast", methods=["POST"])
-def score_contrast():
-    if 'image' not in request.files or 'frame_color' not in request.form:
-        return jsonify({"error": "Missing image or frame_color"}), 400
-
-    image = request.files['image']
-    frame_color = request.form['frame_color']  
-    
+def extract_dominant_color_from_url(url):
     try:
-        frame_rgb = list(map(int, frame_color.split(",")))
-    except:
-        return jsonify({"error": "Invalid frame_color format. Use 'R,G,B'."}), 400
-
-    filename = secure_filename(image.filename)
-    filepath = os.path.join("uploads", filename)
-    os.makedirs("uploads", exist_ok=True)
-    image.save(filepath)
-
-    try:
-        result = calculate_advanced_contrast_score(filepath, frame_rgb)
-        compatibility = "Compatible" if result["final_score"] >= 0.4 else "Not Compatible"
+        response = requests.get(url)
+        img = Image.open(BytesIO(response.content)).convert("RGB")
+        temp_file = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+        img.save(temp_file.name)
+        return extract_dominant_colors(temp_file.name, k=1)[0]
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
-    finally:
-        os.remove(filepath)
+        print(f"Error extracting from {url}: {e}")
+        return [120, 120, 120]
 
-    return jsonify({
-        "final_score": result["final_score"],
-        "compatibility": compatibility,
-        "lightness_weight": result["lightness_weight"],
-        "hue_weight": result["hue_weight"],
-        "saturation_weight": result["saturation_weight"],
-        "art_theory_adjustments": result["art_theory_adjustments"],
-        "dominant_colors_used": result["dominant_colors_used"]
-    })
-@app.route("/upload_artwork_only", methods=["POST"])
-def upload_artwork_only():
+def compute_combo(frame, frame_rgb, aesthetic_score, mat_hex, artwork_path, budget_score, aesthetic_weight, budget_weight):
+    mat_rgb = tuple(int(mat_hex.lstrip("#")[i:i+2], 16) for i in (0, 2, 4))
+    mat_score = calculate_advanced_contrast_score(artwork_path, mat_rgb)["final_score"]
+    cross_score = calculate_contrast_between_colors(mat_rgb, frame_rgb)
+    avg_aesthetic = (aesthetic_score + mat_score + cross_score) / 3
+    final_score = (avg_aesthetic * aesthetic_weight) + (budget_score * budget_weight)
+    return (frame, mat_hex, round(final_score, 3))
+
+@app.route("/upload-artwork", methods=["POST"])
+def upload_artwork_file():
     image = request.files["artwork"]
     filename = secure_filename(image.filename)
-    img_path = os.path.join(UPLOAD_FOLDER, filename)
-    image.save(img_path)
+    path = os.path.join(UPLOAD_FOLDER, filename)
+    image.save(path)
     return jsonify({"filename": filename})
-
-# @app.route("/recommend", methods=["POST"])
-# def recommend_frames():
-#     mat_colors = [
-#         "#FDF9E5", "#FEF9D4", "#FEEABD", "#D5DAC0", "#C0D0DA", "#455EA1",
-#         "#A1A1A1", "#858585", "#F7F7F7", "#FFD478", "#FFDFD8", "#CD4343",
-#         "#F7C760", "#227429", "#EF5A00", "#7E4795", "#FFFFFF", "#000000"
-#     ]
-
-#     artwork_filename = request.form["artwork_filename"]
-#     artwork_path = os.path.join(UPLOAD_FOLDER, artwork_filename)
-
-#     with open("app/static/data/frame_metadata.json", "r") as f:
-#         all_frames = json.load(f)["frames"]
-
-#     frames_only = []
-#     frames_with_mat = []
-#     frame_scores = []
-#     all_mat_scores = []
-
-#     for frame in all_frames:
-#         frame_rgb = frame.get("dominant_color", [120, 120, 120])
-#         face_width = float(frame.get("face_width_inch", 1.0))
-#         frame_path = "app" + frame["frame_path"]
-
-#         # Frame-only score
-#         frame_score = calculate_advanced_contrast_score(artwork_path, frame_rgb)["final_score"]
-#         frame_scores.append((frame, frame_score))
-
-#         # Score each mat with this frame
-#         for hex_color in mat_colors:
-#             mat_rgb = tuple(int(hex_color.lstrip("#")[i:i+2], 16) for i in (0, 2, 4))
-#             mat_score = calculate_advanced_contrast_score(artwork_path, mat_rgb)["final_score"]
-#             cross_score = calculate_contrast_between_colors(mat_rgb, frame_rgb)
-#             combined = round((frame_score + mat_score + cross_score) / 3, 3)
-#             all_mat_scores.append((frame, hex_color, combined))
-
-#     # Select top 15 frame-only results
-#     top_frames = sorted(frame_scores, key=lambda x: x[1], reverse=True)[:15]
-
-#     # Select top 15 frame+mat combinations with unique mat colors first
-#     from collections import defaultdict
-
-#     seen_mat_colors = set()
-#     diverse_mats = []
-#     all_mat_scores_sorted = sorted(all_mat_scores, key=lambda x: x[2], reverse=True)
-
-#     for frame, mat_color, score in all_mat_scores_sorted:
-#         if mat_color not in seen_mat_colors:
-#             diverse_mats.append((frame, mat_color, score))
-#             seen_mat_colors.add(mat_color)
-#         if len(diverse_mats) == 15:
-#             break
-
-#     # If we still don't have 15, allow repeats
-#     if len(diverse_mats) < 15:
-#         remaining = 15 - len(diverse_mats)
-#         already_used = {(f["code"], c) for f, c, _ in diverse_mats}
-#         for frame, mat_color, score in all_mat_scores_sorted:
-#             key = (frame["code"], mat_color)
-#             if key not in already_used:
-#                 diverse_mats.append((frame, mat_color, score))
-#                 if len(diverse_mats) == 15:
-#                     break
-
-#     # Generate frame-only results
-#     for frame, score in top_frames:
-#         frame_path = "app" + frame["frame_path"]
-#         img = overlay_artwork_on_frame(
-#             artwork_path=artwork_path,
-#             frame_path=frame_path,
-#             face_width=frame.get("face_width_inch", 1.0)
-#         )
-#         result_path = os.path.join(UPLOAD_FOLDER, f"rec_{frame['code']}_frame.png")
-#         img.save(result_path)
-#         frames_only.append({
-#             "frame_code": frame["code"],
-#             "result_path": "/" + result_path.replace("app/", ""),
-#             "mat_color": None,
-#             "score": round(score, 3)
-#         })
-
-#     # Generate frame+mat results
-#     for frame, mat_color, score in diverse_mats:
-#         frame_path = "app" + frame["frame_path"]
-#         img = overlay_artwork_on_frame(
-#             artwork_path=artwork_path,
-#             frame_path=frame_path,
-#             face_width=frame.get("face_width_inch", 1.0),
-#             mat_color=mat_color,
-#             mat_thickness=50
-#         )
-#         mat_path = os.path.join(UPLOAD_FOLDER, f"rec_mat_{frame['code']}_{random.randint(1000,9999)}.png")
-#         img.save(mat_path)
-#         frames_with_mat.append({
-#             "frame_code": frame["code"],
-#             "result_path": "/" + mat_path.replace("app/", ""),
-#             "mat_color": mat_color,
-#             "score": round(score, 3)
-#         })
-
-#     random.shuffle(frames_only)
-#     random.shuffle(frames_with_mat)
-
-#     return jsonify({
-#         "frames_only": frames_only,
-#         "frames_with_mat": frames_with_mat
-#     })
-
-
 
 @app.route("/recommend", methods=["POST"])
 def recommend_frames():
     artwork_filename = request.form["artwork_filename"]
     artwork_path = os.path.join(UPLOAD_FOLDER, artwork_filename)
 
-    with open("app/static/data/frame_metadata.json", "r") as f:
-        all_frames = json.load(f)["frames"]
+    frame_list = json.loads(request.form["frame_list"])
+    mat_list = json.loads(request.form["mat_list"])
 
-    MAT_COLOR_NAMES = {
-    "#FDF9E5": "Warm White",
-    "#FEF9D4": "Buff",
-    "#FEEABD": "Cream",
-    "#D5DAC0": "Spring Green",
-    "#C0D0DA": "Blue Jay",
-    "#455EA1": "Royal Blue",
-    "#A1A1A1": "Soft Gray",
-    "#858585": "Dark Grey",
-    "#F7F7F7": "Light Silver",
-    "#FFD478": "Light Gold",
-    "#FFDFD8": "Ice Pink",
-    "#CD4343": "Red",
-    "#F7C760": "Yellow",
-    "#227429": "Green",
-    "#EF5A00": "Orange",
-    "#7E4795": "Purple",
-    "#FFFFFF": "White",
-    "#000000": "Black",
+    # Budget level logic
+    budget_level = request.form.get("budget_level", "mid")
+    weight_map = {
+        "high": (0.9, 0.1),  # aesthetic priority
+        "mid":  (0.5, 0.5),
+        "low":  (0.2, 0.8)   # budget priority
     }
+    aesthetic_weight, budget_weight = weight_map.get(budget_level, (0.5, 0.5))
 
-    mat_colors=MAT_COLOR_NAMES.keys()
-
-    # mat_colors = [
-    #     "#FDF9E5", "#FEF9D4", "#FEEABD", "#D5DAC0", "#C0D0DA", "#455EA1",
-    #     "#A1A1A1", "#858585", "#F7F7F7", "#FFD478", "#FFDFD8", "#CD4343",
-    #     "#F7C760", "#227429", "#EF5A00", "#7E4795", "#FFFFFF", "#000000"
-    # ]
+    prices = [frame.get("price", 0) for frame in frame_list]
+    max_price = max(prices) if prices else 1
 
     frames_only = []
     frames_with_mat = []
     frame_scores = []
     all_mat_scores = []
 
-    
-    start=time.time()
+    start = time.time()
+
     with ProcessPoolExecutor() as executor:
         mat_futures = []
 
-        for frame in all_frames:
-            frame_rgb = frame.get("dominant_color", [120, 120, 120])
-            frame_score = calculate_advanced_contrast_score(artwork_path, frame_rgb)["final_score"]
-            frame_scores.append((frame, frame_score))
+        for frame in frame_list:
+            corner_url = frame.get("frame_corner_url", "")
+            frame_rgb = extract_dominant_color_from_url(corner_url)
 
-            for mat_hex in mat_colors:
-                mat_futures.append(executor.submit(compute_combo, frame, frame_rgb, frame_score, mat_hex,artwork_path))
+            price = frame.get("price", 0)
+            aesthetic_score = calculate_advanced_contrast_score(artwork_path, frame_rgb)["final_score"]
+            budget_score = 1 - (price / max_price if max_price else 0)
+
+            final_score = (aesthetic_score * aesthetic_weight) + (budget_score * budget_weight)
+            frame_scores.append((frame, final_score, price))
+
+            for mat in mat_list:
+                mat_hex = mat["hex"]
+                mat_futures.append(executor.submit(
+                    compute_combo,
+                    frame, frame_rgb, aesthetic_score, mat_hex, artwork_path,
+                    budget_score, aesthetic_weight, budget_weight
+                ))
 
         for future in mat_futures:
             all_mat_scores.append(future.result())
 
-    # Top 15 frame-only
-    top_frames = sorted(frame_scores, key=lambda x: x[1], reverse=True)[:105]
+    top_frames = sorted(frame_scores, key=lambda x: x[1], reverse=True)[:100]
 
-    # Top 15 frame+mat with diverse mat colors
     seen = set()
     diverse_mats = []
+    remaining_mats = []
+
     for frame, mat_color, score in sorted(all_mat_scores, key=lambda x: x[2], reverse=True):
         if mat_color not in seen:
             diverse_mats.append((frame, mat_color, score))
             seen.add(mat_color)
-        if len(diverse_mats) == 15:
+        else:
+            remaining_mats.append((frame, mat_color, score))
+
+        if len(diverse_mats) == 50:
             break
 
-    # Generate final overlays
-    for frame, score in top_frames:
-        frame_path = "app" + frame["frame_path"]
-        img = overlay_artwork_on_frame(
-            artwork_path=artwork_path,
-            frame_path=frame_path,
-            face_width=frame.get("face_width_inch", 1.0),
-        )
-        path = os.path.join(UPLOAD_FOLDER, f"rec_{frame['code']}_frame.png")
-        img.save(path)
+    for item in remaining_mats:
+        if len(diverse_mats) + len(frames_with_mat) >= 100:
+            break
+        diverse_mats.append(item)
+
+    for frame, score, price in top_frames:
         frames_only.append({
-            "frame_code": frame["code"],
-            "frame_name":frame['name'],
-            "result_path": "/" + path.replace("app/", ""),
+            "frame_code": frame["frame_code"],
+            "frame_name": frame["frame_name"],
+            "frame_image_url": frame["frame_image_url"],
+            "face_width_inch": frame.get("face_width_inch", 1.0),
             "mat_color": None,
-            "score": round(score, 3)
+            "score": round(score, 3),
+            "price": round(price, 2),
+            "artwork_url": f"/static/uploads/{artwork_filename}"
         })
 
     for frame, mat_color, score in diverse_mats:
-        frame_path = "app" + frame["frame_path"]
-        img = overlay_artwork_on_frame(
-            artwork_path=artwork_path,
-            frame_path=frame_path,
-            face_width=frame.get("face_width_inch", 1.0),
-            mat_color=mat_color,
-            mat_thickness=50,
-        )
-        path = os.path.join(UPLOAD_FOLDER, f"rec_mat_{frame['code']}_{random.randint(1000,9999)}.png")
-        img.save(path)
+        mat_entry = next((m for m in mat_list if m["hex"] == mat_color), None)
+        price = frame.get("price", 0)
         frames_with_mat.append({
-            "frame_code": frame["code"],
-            "frame_name":frame['name'],
-            "result_path": "/" + path.replace("app/", ""),
+            "frame_code": frame["frame_code"],
+            "frame_name": frame["frame_name"],
+            "frame_image_url": frame["frame_image_url"],
+            "face_width_inch": frame.get("face_width_inch", 1.0),
             "mat_color": mat_color,
-            "mat_name": MAT_COLOR_NAMES.get(mat_color, "Unknown"),
-            "score": round(score, 3)
+            "mat_name": mat_entry.get("name", "Unknown") if mat_entry else "Unknown",
+            "mat_preview_url": mat_entry.get("preview_url", None) if mat_entry else None,
+            "score": round(score, 3),
+            "price": round(price, 2),
+            "artwork_url": f"/static/uploads/{artwork_filename}"
         })
 
-    random.shuffle(frames_only)
-    random.shuffle(frames_with_mat)
-    end=time.time()
-    print(f"Time Taken: {end-start}s")
+    print(f"Recommendation computed in {round(time.time() - start, 2)}s")
 
     return jsonify({
         "frames_only": frames_only,
         "frames_with_mat": frames_with_mat
     })
-
-
-@app.route("/upload-artwork", methods=["POST"])
-def upload_artwork_file():
-    image = request.files['artwork']
-    filename = secure_filename(image.filename)
-    path = os.path.join(UPLOAD_FOLDER, filename)
-    image.save(path)
-    return jsonify({"filename": filename})
-
-@app.route('/wishlist')
-def show_wishlist():
-    return render_template('wishlist.html')

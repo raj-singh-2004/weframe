@@ -1,0 +1,11 @@
+[{
+        "hex": "#FFFFFF",
+        "name": "White",
+        "preview_url": "https://example.com/mats/white.png"
+    },
+    {
+        "hex": "#000000",
+        "name": "Black",
+        "preview_url": "https://example.com/mats/black.png"
+    }
+]
