@@ -1,0 +1,94 @@
+{
+    "mat_list": [
+        {
+            "hex": "#FDF9E5",
+            "name": "Warm white",
+            "preview_url": "https://example.com/mats/Warm white.png"
+        },
+        {
+            "hex": "#FEF9D4",
+            "name": "Buff",
+            "preview_url": "https://example.com/mats/Buff.png"
+        },
+        {
+            "hex": "#FEEABD",
+            "name": "Cream",
+            "preview_url": "https://example.com/mats/Cream.png"
+        },
+        {
+            "hex": "#D5DAC0",
+            "name": "Spring Green",
+            "preview_url": "https://example.com/mats/Spring Green.png"
+        },
+        {
+            "hex": "#C0D0DA",
+            "name": "Blue Jay",
+            "preview_url": "https://example.com/mats/Blue Jay.png"
+        },
+        {
+            "hex": "#455EA1",
+            "name": "Royal Blue",
+            "preview_url": "https://example.com/mats/Royal Blue.png"
+        },
+        {
+            "hex": "#A1A1A1",
+            "name": "Soft Gray",
+            "preview_url": "https://example.com/mats/Soft Gray.png"
+        },
+        {
+            "hex": "#858585",
+            "name": "Dark Grey",
+            "preview_url": "https://example.com/mats/Dark Grey.png"
+        },
+        {
+            "hex": "#F7F7F7",
+            "name": "Light Silver",
+            "preview_url": "https://example.com/mats/Light Silver.png"
+        },
+        {
+            "hex": "#FFD478",
+            "name": "Light Gold",
+            "preview_url": "https://example.com/mats/Light Gold.png"
+        },
+        {
+            "hex": "#FFDFD8",
+            "name": "Ice Pink",
+            "preview_url": "https://example.com/mats/Ice Pink.png"
+        },
+        {
+            "hex": "#CD4343",
+            "name": "Red",
+            "preview_url": "https://example.com/mats/Red.png"
+        },
+        {
+            "hex": "#F7C760",
+            "name": "Yellow",
+            "preview_url": "https://example.com/mats/Yellow.png"
+        },
+        {
+            "hex": "#227429",
+            "name": "Green",
+            "preview_url": "https://example.com/mats/Green.png"
+        },
+        {
+            "hex": "#EF5A00",
+            "name": "Orange",
+            "preview_url": "https://example.com/mats/Orange.png"
+        },
+        {
+            "hex": "#7E4795",
+            "name": "Purple",
+            "preview_url": "https://example.com/mats/Purple.png"
+        },
+        {
+            "hex": "#FFFFFF",
+            "name": "White",
+            "preview_url": "https://example.com/mats/White.png"
+        },
+        {
+            "hex": "#000000",
+            "name": "Black",
+            "preview_url": "https://example.com/mats/Black.png"
+        }
+    ]
+}

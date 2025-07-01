@@ -2,6 +2,7 @@ import json
 import pandas as pd
 import os
 import re
+import random
 from fractions import Fraction
 from color_extractor import extract_dominant_colors
 
@@ -43,27 +44,30 @@ for _,row in filtered.iterrows():
     added_codes.add(code)
     found_codes.add(code)
     frame_path=f"/static/images/{code}/square.png"
-    frame_corner_img=f"../static/images/{code}/corner.png"
+    frame_corner_img=f"/static/images/{code}/corner.png"
+    price=round(random.uniform(100,500),1)
+    # try:
+    #     dominant_color=extract_dominant_colors(frame_corner_img,1)[0]
     
-    try:
-        dominant_color=extract_dominant_colors(frame_corner_img,1)[0]
-    
-    except Exception as e:
-        dominant_color=[0,0,0]
+    # except Exception as e:
+    #     dominant_color=[0,0,0]
 
     metadata={
-        'code':code,
-        "name":row['name'],
+        'frame_code':code,
+        "frame_name":row['name'],
+        "frame_image_url":frame_path,
+        "frame_corner_url":frame_corner_img,
         "face_width_inch":row['face_width_clean'],
-        "frame_path":frame_path,
-        "dominant_color":dominant_color,
+        "price":price
+        # "frame_path":frame_path,
+        # "dominant_color":dominant_color,
 
     }
     meta_data_list.append(metadata)
 missing=[code for code in code_name if code not in found_codes]
 print(len(set(filtered['clean_code'])))
-with open("../static/data/frame_metadata.json","w") as f:
-    json.dump({"frames":meta_data_list},f,indent=4)
+with open("../static/data/frame_list.json","w") as f:
+    json.dump({"frame_list":meta_data_list},f,indent=4)
 
 print(f"Metadata generated for {len(meta_data_list)} frames.")
 if missing:

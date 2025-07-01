@@ -1,4 +1,8 @@
 import os
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 import json
 import time
 import requests
@@ -7,7 +11,7 @@ from io import BytesIO
 from PIL import Image
 from flask import Flask, request, jsonify
 from werkzeug.utils import secure_filename
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 
 from app.utils.contrast_scoring import (
     calculate_advanced_contrast_score,
@@ -21,6 +25,9 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def extract_dominant_color_from_url(url):
     try:
+        if not url.startswith("http://") and not url.startswith("https://"):
+            base_url = "http://localhost:5000"
+            url = base_url + url
         response = requests.get(url)
         img = Image.open(BytesIO(response.content)).convert("RGB")
         temp_file = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
@@ -210,7 +217,12 @@ def recommend_frames():
         wall_filename = secure_filename(wall_image.filename)
         wall_path = os.path.join(UPLOAD_FOLDER, wall_filename)
         wall_image.save(wall_path)
-        wall_rgb = extract_dominant_colors(wall_path, k=1)[0]
+        try:
+
+            wall_rgb = extract_dominant_colors(wall_path, k=1)[0]
+        except Exception as e:
+            print(f"Error extracting dominant color from wall image: {e}")
+            wall_rgb = [120, 120, 120]
         lighting_type = estimate_lighting_temperature(wall_rgb)
         print(f"Estimated lighting type: {lighting_type}")
 
@@ -224,7 +236,7 @@ def recommend_frames():
 
     start = time.time()
 
-    with ProcessPoolExecutor() as executor:
+    with ThreadPoolExecutor() as executor:
         mat_futures = []
 
         for frame in frame_list:
