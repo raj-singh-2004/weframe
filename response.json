@@ -3,22 +3,22 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": null,
-      "price": 140.8,
-      "score": 0.647
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
       "frame_code": "80301",
       "frame_image_url": "/static/images/80301/square.png",
       "frame_name": "Blue Square",
       "mat_color": null,
       "price": 135.1,
       "score": 0.643
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": null,
+      "price": 140.8,
+      "score": 0.617
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -62,6 +62,16 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 1.75,
+      "frame_code": "79739",
+      "frame_image_url": "/static/images/79739/square.png",
+      "frame_name": "Oxford",
+      "mat_color": null,
+      "price": 343.9,
+      "score": 0.452
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
       "frame_code": "140642",
       "frame_image_url": "/static/images/140642/square.png",
@@ -69,26 +79,6 @@
       "mat_color": null,
       "price": 118.1,
       "score": 0.45
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.0,
-      "frame_code": "80757",
-      "frame_image_url": "/static/images/80757/square.png",
-      "frame_name": "Midnight",
-      "mat_color": null,
-      "price": 348.8,
-      "score": 0.447
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.75,
-      "frame_code": "79739",
-      "frame_image_url": "/static/images/79739/square.png",
-      "frame_name": "Oxford",
-      "mat_color": null,
-      "price": 343.9,
-      "score": 0.447
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -109,6 +99,16 @@
       "mat_color": null,
       "price": 180.0,
       "score": 0.413
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 1.0,
+      "frame_code": "80757",
+      "frame_image_url": "/static/images/80757/square.png",
+      "frame_name": "Midnight",
+      "mat_color": null,
+      "price": 348.8,
+      "score": 0.407
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -142,13 +142,13 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.25,
-      "frame_code": "80920",
-      "frame_image_url": "/static/images/80920/square.png",
-      "frame_name": "Light Grey ",
+      "face_width_inch": 0.75,
+      "frame_code": "84055",
+      "frame_image_url": "/static/images/84055/square.png",
+      "frame_name": "Modern brown",
       "mat_color": null,
-      "price": 164.2,
-      "score": 0.354
+      "price": 204.0,
+      "score": 0.353
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -159,16 +159,6 @@
       "mat_color": null,
       "price": 487.4,
       "score": 0.347
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.75,
-      "frame_code": "84055",
-      "frame_image_url": "/static/images/84055/square.png",
-      "frame_name": "Modern brown",
-      "mat_color": null,
-      "price": 204.0,
-      "score": 0.333
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -188,7 +178,27 @@
       "frame_name": " walnut Dark slim ",
       "mat_color": null,
       "price": 257.9,
-      "score": 0.319
+      "score": 0.324
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 1.25,
+      "frame_code": "80920",
+      "frame_image_url": "/static/images/80920/square.png",
+      "frame_name": "Light Grey ",
+      "mat_color": null,
+      "price": 164.2,
+      "score": 0.324
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "140632",
+      "frame_image_url": "/static/images/140632/square.png",
+      "frame_name": "Confetti Yellow",
+      "mat_color": null,
+      "price": 282.7,
+      "score": 0.309
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -208,17 +218,7 @@
       "frame_name": "Ebony Shallow",
       "mat_color": null,
       "price": 493.9,
-      "score": 0.29
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "140632",
-      "frame_image_url": "/static/images/140632/square.png",
-      "frame_name": "Confetti Yellow",
-      "mat_color": null,
-      "price": 282.7,
-      "score": 0.284
+      "score": 0.295
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -228,7 +228,17 @@
       "frame_name": "Heirloom",
       "mat_color": null,
       "price": 302.8,
-      "score": 0.278
+      "score": 0.288
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 1.0,
+      "frame_code": "83649",
+      "frame_image_url": "/static/images/83649/square.png",
+      "frame_name": "Chalk White",
+      "mat_color": null,
+      "price": 277.2,
+      "score": 0.284
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -249,16 +259,6 @@
       "mat_color": null,
       "price": 448.1,
       "score": 0.266
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.0,
-      "frame_code": "83649",
-      "frame_image_url": "/static/images/83649/square.png",
-      "frame_name": "Chalk White",
-      "mat_color": null,
-      "price": 277.2,
-      "score": 0.264
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -342,16 +342,6 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "140634",
-      "frame_image_url": "/static/images/140634/square.png",
-      "frame_name": "Modern orange",
-      "mat_color": null,
-      "price": 397.7,
-      "score": 0.122
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 1.1875,
       "frame_code": "403235",
       "frame_image_url": "/static/images/403235/square.png",
@@ -362,13 +352,23 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "140634",
+      "frame_image_url": "/static/images/140634/square.png",
+      "frame_name": "Modern orange",
+      "mat_color": null,
+      "price": 397.7,
+      "score": 0.117
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.75,
       "frame_code": "10598",
       "frame_image_url": "/static/images/10598/square.png",
       "frame_name": " Cherry",
       "mat_color": null,
       "price": 366.6,
-      "score": 0.089
+      "score": 0.094
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -378,7 +378,7 @@
       "frame_name": "Academie Silver",
       "mat_color": null,
       "price": 467.2,
-      "score": 0.042
+      "score": 0.037
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -388,7 +388,7 @@
       "frame_name": "Baby Yellow",
       "mat_color": null,
       "price": 456.0,
-      "score": 0.028
+      "score": 0.033
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -434,7 +434,7 @@
       "mat_name": "Blue Jay",
       "mat_preview_url": "https://example.com/mats/Blue Jay.png",
       "price": 135.1,
-      "score": 0.596
+      "score": 0.594
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -451,13 +451,13 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
+      "frame_code": "80301",
+      "frame_image_url": "/static/images/80301/square.png",
+      "frame_name": "Blue Square",
       "mat_color": "#455EA1",
       "mat_name": "Royal Blue",
       "mat_preview_url": "https://example.com/mats/Royal Blue.png",
-      "price": 140.8,
+      "price": 135.1,
       "score": 0.571
     },
     {
@@ -475,14 +475,14 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
+      "frame_code": "80301",
+      "frame_image_url": "/static/images/80301/square.png",
+      "frame_name": "Blue Square",
       "mat_color": "#227429",
       "mat_name": "Green",
       "mat_preview_url": "https://example.com/mats/Green.png",
-      "price": 140.8,
-      "score": 0.558
+      "price": 135.1,
+      "score": 0.555
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -495,18 +495,6 @@
       "mat_preview_url": "https://example.com/mats/Red.png",
       "price": 135.1,
       "score": 0.549
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "80301",
-      "frame_image_url": "/static/images/80301/square.png",
-      "frame_name": "Blue Square",
-      "mat_color": "#FFD478",
-      "mat_name": "Light Gold",
-      "mat_preview_url": "https://example.com/mats/Light Gold.png",
-      "price": 135.1,
-      "score": 0.537
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -530,19 +518,7 @@
       "mat_name": "Ice Pink",
       "mat_preview_url": "https://example.com/mats/Ice Pink.png",
       "price": 135.1,
-      "score": 0.535
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "80301",
-      "frame_image_url": "/static/images/80301/square.png",
-      "frame_name": "Blue Square",
-      "mat_color": "#FFFFFF",
-      "mat_name": "White",
-      "mat_preview_url": "https://example.com/mats/White.png",
-      "price": 135.1,
-      "score": 0.532
+      "score": 0.533
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -566,7 +542,31 @@
       "mat_name": "Warm white",
       "mat_preview_url": "https://example.com/mats/Warm white.png",
       "price": 135.1,
-      "score": 0.526
+      "score": 0.528
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "80301",
+      "frame_image_url": "/static/images/80301/square.png",
+      "frame_name": "Blue Square",
+      "mat_color": "#F7F7F7",
+      "mat_name": "Light Silver",
+      "mat_preview_url": "https://example.com/mats/Light Silver.png",
+      "price": 135.1,
+      "score": 0.527
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "80301",
+      "frame_image_url": "/static/images/80301/square.png",
+      "frame_name": "Blue Square",
+      "mat_color": "#FFD478",
+      "mat_name": "Light Gold",
+      "mat_preview_url": "https://example.com/mats/Light Gold.png",
+      "price": 135.1,
+      "score": 0.527
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -577,6 +577,18 @@
       "mat_color": "#D5DAC0",
       "mat_name": "Spring Green",
       "mat_preview_url": "https://example.com/mats/Spring Green.png",
+      "price": 135.1,
+      "score": 0.526
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "80301",
+      "frame_image_url": "/static/images/80301/square.png",
+      "frame_name": "Blue Square",
+      "mat_color": "#FFFFFF",
+      "mat_name": "White",
+      "mat_preview_url": "https://example.com/mats/White.png",
       "price": 135.1,
       "score": 0.526
     },
@@ -598,23 +610,11 @@
       "frame_code": "80301",
       "frame_image_url": "/static/images/80301/square.png",
       "frame_name": "Blue Square",
-      "mat_color": "#F7F7F7",
-      "mat_name": "Light Silver",
-      "mat_preview_url": "https://example.com/mats/Light Silver.png",
-      "price": 135.1,
-      "score": 0.524
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "80301",
-      "frame_image_url": "/static/images/80301/square.png",
-      "frame_name": "Blue Square",
       "mat_color": "#A1A1A1",
       "mat_name": "Soft Gray",
       "mat_preview_url": "https://example.com/mats/Soft Gray.png",
       "price": 135.1,
-      "score": 0.507
+      "score": 0.502
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -626,7 +626,7 @@
       "mat_name": "Dark Grey",
       "mat_preview_url": "https://example.com/mats/Dark Grey.png",
       "price": 135.1,
-      "score": 0.497
+      "score": 0.499
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -638,7 +638,7 @@
       "mat_name": "Black",
       "mat_preview_url": "https://example.com/mats/Black.png",
       "price": 140.8,
-      "score": 0.657
+      "score": 0.647
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -662,7 +662,7 @@
       "mat_name": "Black",
       "mat_preview_url": "https://example.com/mats/Black.png",
       "price": 146.1,
-      "score": 0.632
+      "score": 0.63
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -686,7 +686,7 @@
       "mat_name": "Blue Jay",
       "mat_preview_url": "https://example.com/mats/Blue Jay.png",
       "price": 140.8,
-      "score": 0.579
+      "score": 0.571
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -698,18 +698,6 @@
       "mat_name": "Blue Jay",
       "mat_preview_url": "https://example.com/mats/Blue Jay.png",
       "price": 143.8,
-      "score": 0.572
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "80301",
-      "frame_image_url": "/static/images/80301/square.png",
-      "frame_name": "Blue Square",
-      "mat_color": "#455EA1",
-      "mat_name": "Royal Blue",
-      "mat_preview_url": "https://example.com/mats/Royal Blue.png",
-      "price": 135.1,
       "score": 0.571
     },
     {
@@ -727,6 +715,18 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#455EA1",
+      "mat_name": "Royal Blue",
+      "mat_preview_url": "https://example.com/mats/Royal Blue.png",
+      "price": 140.8,
+      "score": 0.561
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
       "frame_code": "140650",
       "frame_image_url": "/static/images/140650/square.png",
       "frame_name": "Modern green",
@@ -734,31 +734,7 @@
       "mat_name": "Royal Blue",
       "mat_preview_url": "https://example.com/mats/Royal Blue.png",
       "price": 143.8,
-      "score": 0.559
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "80301",
-      "frame_image_url": "/static/images/80301/square.png",
-      "frame_name": "Blue Square",
-      "mat_color": "#227429",
-      "mat_name": "Green",
-      "mat_preview_url": "https://example.com/mats/Green.png",
-      "price": 135.1,
-      "score": 0.555
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "84006",
-      "frame_image_url": "/static/images/84006/square.png",
-      "frame_name": "Jensen",
-      "mat_color": "#C0D0DA",
-      "mat_name": "Blue Jay",
-      "mat_preview_url": "https://example.com/mats/Blue Jay.png",
-      "price": 146.1,
-      "score": 0.554
+      "score": 0.558
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -771,6 +747,42 @@
       "mat_preview_url": "https://example.com/mats/Black.png",
       "price": 180.0,
       "score": 0.553
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "84006",
+      "frame_image_url": "/static/images/84006/square.png",
+      "frame_name": "Jensen",
+      "mat_color": "#C0D0DA",
+      "mat_name": "Blue Jay",
+      "mat_preview_url": "https://example.com/mats/Blue Jay.png",
+      "price": 146.1,
+      "score": 0.552
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "140650",
+      "frame_image_url": "/static/images/140650/square.png",
+      "frame_name": "Modern green",
+      "mat_color": "#7E4795",
+      "mat_name": "Purple",
+      "mat_preview_url": "https://example.com/mats/Purple.png",
+      "price": 143.8,
+      "score": 0.552
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#227429",
+      "mat_name": "Green",
+      "mat_preview_url": "https://example.com/mats/Green.png",
+      "price": 140.8,
+      "score": 0.548
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -799,42 +811,6 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "140650",
-      "frame_image_url": "/static/images/140650/square.png",
-      "frame_name": "Modern green",
-      "mat_color": "#7E4795",
-      "mat_name": "Purple",
-      "mat_preview_url": "https://example.com/mats/Purple.png",
-      "price": 143.8,
-      "score": 0.545
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.25,
-      "frame_code": "80920",
-      "frame_image_url": "/static/images/80920/square.png",
-      "frame_name": "Light Grey ",
-      "mat_color": "#000000",
-      "mat_name": "Black",
-      "mat_preview_url": "https://example.com/mats/Black.png",
-      "price": 164.2,
-      "score": 0.544
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#7E4795",
-      "mat_name": "Purple",
-      "mat_preview_url": "https://example.com/mats/Purple.png",
-      "price": 140.8,
-      "score": 0.543
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
       "frame_code": "140647",
       "frame_image_url": "/static/images/140647/square.png",
       "frame_name": "Tween Pink",
@@ -850,11 +826,23 @@
       "frame_code": "81020",
       "frame_image_url": "/static/images/81020/square.png",
       "frame_name": "Arena silver",
-      "mat_color": "#EF5A00",
-      "mat_name": "Orange",
-      "mat_preview_url": "https://example.com/mats/Orange.png",
+      "mat_color": "#7E4795",
+      "mat_name": "Purple",
+      "mat_preview_url": "https://example.com/mats/Purple.png",
       "price": 140.8,
-      "score": 0.533
+      "score": 0.539
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 1.25,
+      "frame_code": "80920",
+      "frame_image_url": "/static/images/80920/square.png",
+      "frame_name": "Light Grey ",
+      "mat_color": "#000000",
+      "mat_name": "Black",
+      "mat_preview_url": "https://example.com/mats/Black.png",
+      "price": 164.2,
+      "score": 0.534
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -866,7 +854,7 @@
       "mat_name": "Blue Jay",
       "mat_preview_url": "https://example.com/mats/Blue Jay.png",
       "price": 118.1,
-      "score": 0.53
+      "score": 0.531
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -914,6 +902,30 @@
       "mat_name": "Purple",
       "mat_preview_url": "https://example.com/mats/Purple.png",
       "price": 146.1,
+      "score": 0.524
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#EF5A00",
+      "mat_name": "Orange",
+      "mat_preview_url": "https://example.com/mats/Orange.png",
+      "price": 140.8,
+      "score": 0.521
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.75,
+      "frame_code": "84055",
+      "frame_image_url": "/static/images/84055/square.png",
+      "frame_name": "Modern brown",
+      "mat_color": "#000000",
+      "mat_name": "Black",
+      "mat_preview_url": "https://example.com/mats/Black.png",
+      "price": 204.0,
       "score": 0.517
     },
     {
@@ -955,42 +967,6 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#FFDFD8",
-      "mat_name": "Ice Pink",
-      "mat_preview_url": "https://example.com/mats/Ice Pink.png",
-      "price": 140.8,
-      "score": 0.511
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.75,
-      "frame_code": "84055",
-      "frame_image_url": "/static/images/84055/square.png",
-      "frame_name": "Modern brown",
-      "mat_color": "#000000",
-      "mat_name": "Black",
-      "mat_preview_url": "https://example.com/mats/Black.png",
-      "price": 204.0,
-      "score": 0.51
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#FFFFFF",
-      "mat_name": "White",
-      "mat_preview_url": "https://example.com/mats/White.png",
-      "price": 140.8,
-      "score": 0.508
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
       "frame_code": "140650",
       "frame_image_url": "/static/images/140650/square.png",
       "frame_name": "Modern green",
@@ -998,55 +974,7 @@
       "mat_name": "Ice Pink",
       "mat_preview_url": "https://example.com/mats/Ice Pink.png",
       "price": 143.8,
-      "score": 0.508
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#FEEABD",
-      "mat_name": "Cream",
-      "mat_preview_url": "https://example.com/mats/Cream.png",
-      "price": 140.8,
       "score": 0.507
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#D5DAC0",
-      "mat_name": "Spring Green",
-      "mat_preview_url": "https://example.com/mats/Spring Green.png",
-      "price": 140.8,
-      "score": 0.507
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#F7F7F7",
-      "mat_name": "Light Silver",
-      "mat_preview_url": "https://example.com/mats/Light Silver.png",
-      "price": 140.8,
-      "score": 0.506
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#FFD478",
-      "mat_name": "Light Gold",
-      "mat_preview_url": "https://example.com/mats/Light Gold.png",
-      "price": 140.8,
-      "score": 0.506
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -1063,13 +991,25 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
+      "frame_code": "140650",
+      "frame_image_url": "/static/images/140650/square.png",
+      "frame_name": "Modern green",
       "mat_color": "#FEF9D4",
       "mat_name": "Buff",
       "mat_preview_url": "https://example.com/mats/Buff.png",
-      "price": 140.8,
+      "price": 143.8,
+      "score": 0.503
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "140650",
+      "frame_image_url": "/static/images/140650/square.png",
+      "frame_name": "Modern green",
+      "mat_color": "#FEEABD",
+      "mat_name": "Cream",
+      "mat_preview_url": "https://example.com/mats/Cream.png",
+      "price": 143.8,
       "score": 0.503
     },
     {
@@ -1087,6 +1027,18 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#FFDFD8",
+      "mat_name": "Ice Pink",
+      "mat_preview_url": "https://example.com/mats/Ice Pink.png",
+      "price": 140.8,
+      "score": 0.501
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
       "frame_code": "140650",
       "frame_image_url": "/static/images/140650/square.png",
       "frame_name": "Modern green",
@@ -1111,30 +1063,6 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#FDF9E5",
-      "mat_name": "Warm white",
-      "mat_preview_url": "https://example.com/mats/Warm white.png",
-      "price": 140.8,
-      "score": 0.5
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#CD4343",
-      "mat_name": "Red",
-      "mat_preview_url": "https://example.com/mats/Red.png",
-      "price": 140.8,
-      "score": 0.5
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
       "frame_code": "84006",
       "frame_image_url": "/static/images/84006/square.png",
       "frame_name": "Jensen",
@@ -1142,18 +1070,6 @@
       "mat_name": "Orange",
       "mat_preview_url": "https://example.com/mats/Orange.png",
       "price": 146.1,
-      "score": 0.5
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "140650",
-      "frame_image_url": "/static/images/140650/square.png",
-      "frame_name": "Modern green",
-      "mat_color": "#FEF9D4",
-      "mat_name": "Buff",
-      "mat_preview_url": "https://example.com/mats/Buff.png",
-      "price": 143.8,
       "score": 0.5
     },
     {
@@ -1182,42 +1098,6 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.75,
-      "frame_code": "80918",
-      "frame_image_url": "/static/images/80918/square.png",
-      "frame_name": "Mocha ",
-      "mat_color": "#000000",
-      "mat_name": "Black",
-      "mat_preview_url": "https://example.com/mats/Black.png",
-      "price": 304.2,
-      "score": 0.499
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#F7C760",
-      "mat_name": "Yellow",
-      "mat_preview_url": "https://example.com/mats/Yellow.png",
-      "price": 140.8,
-      "score": 0.498
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.5,
-      "frame_code": "10908",
-      "frame_image_url": "/static/images/10908/square.png",
-      "frame_name": "natural wide",
-      "mat_color": "#000000",
-      "mat_name": "Black",
-      "mat_preview_url": "https://example.com/mats/Black.png",
-      "price": 196.2,
-      "score": 0.498
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
       "frame_code": "140650",
       "frame_image_url": "/static/images/140650/square.png",
@@ -1226,6 +1106,30 @@
       "mat_name": "Light Silver",
       "mat_preview_url": "https://example.com/mats/Light Silver.png",
       "price": 143.8,
+      "score": 0.499
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#FFD478",
+      "mat_name": "Light Gold",
+      "mat_preview_url": "https://example.com/mats/Light Gold.png",
+      "price": 140.8,
+      "score": 0.498
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#FFFFFF",
+      "mat_name": "White",
+      "mat_preview_url": "https://example.com/mats/White.png",
+      "price": 140.8,
       "score": 0.498
     },
     {
@@ -1242,6 +1146,90 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#FDF9E5",
+      "mat_name": "Warm white",
+      "mat_preview_url": "https://example.com/mats/Warm white.png",
+      "price": 140.8,
+      "score": 0.497
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#FEEABD",
+      "mat_name": "Cream",
+      "mat_preview_url": "https://example.com/mats/Cream.png",
+      "price": 140.8,
+      "score": 0.497
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#D5DAC0",
+      "mat_name": "Spring Green",
+      "mat_preview_url": "https://example.com/mats/Spring Green.png",
+      "price": 140.8,
+      "score": 0.497
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 1.5,
+      "frame_code": "10908",
+      "frame_image_url": "/static/images/10908/square.png",
+      "frame_name": "natural wide",
+      "mat_color": "#000000",
+      "mat_name": "Black",
+      "mat_preview_url": "https://example.com/mats/Black.png",
+      "price": 196.2,
+      "score": 0.496
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#F7F7F7",
+      "mat_name": "Light Silver",
+      "mat_preview_url": "https://example.com/mats/Light Silver.png",
+      "price": 140.8,
+      "score": 0.495
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#FEF9D4",
+      "mat_name": "Buff",
+      "mat_preview_url": "https://example.com/mats/Buff.png",
+      "price": 140.8,
+      "score": 0.494
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#F7C760",
+      "mat_name": "Yellow",
+      "mat_preview_url": "https://example.com/mats/Yellow.png",
+      "price": 140.8,
+      "score": 0.493
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 1.25,
       "frame_code": "83888",
       "frame_image_url": "/static/images/83888/square.png",
@@ -1250,19 +1238,31 @@
       "mat_name": "Blue Jay",
       "mat_preview_url": "https://example.com/mats/Blue Jay.png",
       "price": 148.7,
-      "score": 0.493
+      "score": 0.491
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "140650",
-      "frame_image_url": "/static/images/140650/square.png",
-      "frame_name": "Modern green",
-      "mat_color": "#FEEABD",
-      "mat_name": "Cream",
-      "mat_preview_url": "https://example.com/mats/Cream.png",
-      "price": 143.8,
-      "score": 0.491
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#CD4343",
+      "mat_name": "Red",
+      "mat_preview_url": "https://example.com/mats/Red.png",
+      "price": 140.8,
+      "score": 0.49
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.75,
+      "frame_code": "80918",
+      "frame_image_url": "/static/images/80918/square.png",
+      "frame_name": "Mocha ",
+      "mat_color": "#000000",
+      "mat_name": "Black",
+      "mat_preview_url": "https://example.com/mats/Black.png",
+      "price": 304.2,
+      "score": 0.489
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -1279,18 +1279,6 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#A1A1A1",
-      "mat_name": "Soft Gray",
-      "mat_preview_url": "https://example.com/mats/Soft Gray.png",
-      "price": 140.8,
-      "score": 0.485
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
       "frame_code": "84006",
       "frame_image_url": "/static/images/84006/square.png",
       "frame_name": "Jensen",
@@ -1299,18 +1287,6 @@
       "mat_preview_url": "https://example.com/mats/Ice Pink.png",
       "price": 146.1,
       "score": 0.484
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "81020",
-      "frame_image_url": "/static/images/81020/square.png",
-      "frame_name": "Arena silver",
-      "mat_color": "#858585",
-      "mat_name": "Dark Grey",
-      "mat_preview_url": "https://example.com/mats/Dark Grey.png",
-      "price": 140.8,
-      "score": 0.48
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -1374,30 +1350,6 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.0,
-      "frame_code": "10905",
-      "frame_image_url": "/static/images/10905/square.png",
-      "frame_name": "maple",
-      "mat_color": "#000000",
-      "mat_name": "Black",
-      "mat_preview_url": "https://example.com/mats/Black.png",
-      "price": 216.8,
-      "score": 0.479
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "140650",
-      "frame_image_url": "/static/images/140650/square.png",
-      "frame_name": "Modern green",
-      "mat_color": "#858585",
-      "mat_name": "Dark Grey",
-      "mat_preview_url": "https://example.com/mats/Dark Grey.png",
-      "price": 143.8,
-      "score": 0.479
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
       "frame_code": "140650",
       "frame_image_url": "/static/images/140650/square.png",
@@ -1407,6 +1359,30 @@
       "mat_preview_url": "https://example.com/mats/Soft Gray.png",
       "price": 143.8,
       "score": 0.478
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "84006",
+      "frame_image_url": "/static/images/84006/square.png",
+      "frame_name": "Jensen",
+      "mat_color": "#FFD478",
+      "mat_name": "Light Gold",
+      "mat_preview_url": "https://example.com/mats/Light Gold.png",
+      "price": 146.1,
+      "score": 0.477
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 1.0,
+      "frame_code": "10905",
+      "frame_image_url": "/static/images/10905/square.png",
+      "frame_name": "maple",
+      "mat_color": "#000000",
+      "mat_name": "Black",
+      "mat_preview_url": "https://example.com/mats/Black.png",
+      "price": 216.8,
+      "score": 0.477
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -1430,7 +1406,43 @@
       "mat_name": "Buff",
       "mat_preview_url": "https://example.com/mats/Buff.png",
       "price": 146.1,
+      "score": 0.476
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "84006",
+      "frame_image_url": "/static/images/84006/square.png",
+      "frame_name": "Jensen",
+      "mat_color": "#CD4343",
+      "mat_name": "Red",
+      "mat_preview_url": "https://example.com/mats/Red.png",
+      "price": 146.1,
       "score": 0.475
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "140650",
+      "frame_image_url": "/static/images/140650/square.png",
+      "frame_name": "Modern green",
+      "mat_color": "#858585",
+      "mat_name": "Dark Grey",
+      "mat_preview_url": "https://example.com/mats/Dark Grey.png",
+      "price": 143.8,
+      "score": 0.474
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.875,
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#A1A1A1",
+      "mat_name": "Soft Gray",
+      "mat_preview_url": "https://example.com/mats/Soft Gray.png",
+      "price": 140.8,
+      "score": 0.473
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -1450,18 +1462,6 @@
       "frame_code": "84006",
       "frame_image_url": "/static/images/84006/square.png",
       "frame_name": "Jensen",
-      "mat_color": "#FFD478",
-      "mat_name": "Light Gold",
-      "mat_preview_url": "https://example.com/mats/Light Gold.png",
-      "price": 146.1,
-      "score": 0.472
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.875,
-      "frame_code": "84006",
-      "frame_image_url": "/static/images/84006/square.png",
-      "frame_name": "Jensen",
       "mat_color": "#F7C760",
       "mat_name": "Yellow",
       "mat_preview_url": "https://example.com/mats/Yellow.png",
@@ -1471,14 +1471,26 @@
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "84006",
-      "frame_image_url": "/static/images/84006/square.png",
-      "frame_name": "Jensen",
-      "mat_color": "#CD4343",
-      "mat_name": "Red",
-      "mat_preview_url": "https://example.com/mats/Red.png",
-      "price": 146.1,
-      "score": 0.47
+      "frame_code": "81020",
+      "frame_image_url": "/static/images/81020/square.png",
+      "frame_name": "Arena silver",
+      "mat_color": "#858585",
+      "mat_name": "Dark Grey",
+      "mat_preview_url": "https://example.com/mats/Dark Grey.png",
+      "price": 140.8,
+      "score": 0.471
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 0.6875,
+      "frame_code": "84054",
+      "frame_image_url": "/static/images/84054/square.png",
+      "frame_name": " walnut Dark slim ",
+      "mat_color": "#000000",
+      "mat_name": "Black",
+      "mat_preview_url": "https://example.com/mats/Black.png",
+      "price": 257.9,
+      "score": 0.471
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -1506,18 +1518,6 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 0.6875,
-      "frame_code": "84054",
-      "frame_image_url": "/static/images/84054/square.png",
-      "frame_name": " walnut Dark slim ",
-      "mat_color": "#000000",
-      "mat_name": "Black",
-      "mat_preview_url": "https://example.com/mats/Black.png",
-      "price": 257.9,
-      "score": 0.469
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
       "frame_code": "140647",
       "frame_image_url": "/static/images/140647/square.png",
@@ -1526,19 +1526,7 @@
       "mat_name": "Blue Jay",
       "mat_preview_url": "https://example.com/mats/Blue Jay.png",
       "price": 183.0,
-      "score": 0.469
-    },
-    {
-      "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.25,
-      "frame_code": "80920",
-      "frame_image_url": "/static/images/80920/square.png",
-      "frame_name": "Light Grey ",
-      "mat_color": "#C0D0DA",
-      "mat_name": "Blue Jay",
-      "mat_preview_url": "https://example.com/mats/Blue Jay.png",
-      "price": 164.2,
-      "score": 0.467
+      "score": 0.468
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -1566,15 +1554,15 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
-      "face_width_inch": 1.25,
-      "frame_code": "80920",
-      "frame_image_url": "/static/images/80920/square.png",
-      "frame_name": "Light Grey ",
-      "mat_color": "#455EA1",
-      "mat_name": "Royal Blue",
-      "mat_preview_url": "https://example.com/mats/Royal Blue.png",
-      "price": 164.2,
-      "score": 0.461
+      "face_width_inch": 0.875,
+      "frame_code": "84006",
+      "frame_image_url": "/static/images/84006/square.png",
+      "frame_name": "Jensen",
+      "mat_color": "#A1A1A1",
+      "mat_name": "Soft Gray",
+      "mat_preview_url": "https://example.com/mats/Soft Gray.png",
+      "price": 146.1,
+      "score": 0.46
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
@@ -1602,14 +1590,26 @@
     },
     {
       "artwork_url": "/static/uploads/test.jpg",
+      "face_width_inch": 1.25,
+      "frame_code": "83888",
+      "frame_image_url": "/static/images/83888/square.png",
+      "frame_name": "Gloss Cream",
+      "mat_color": "#7E4795",
+      "mat_name": "Purple",
+      "mat_preview_url": "https://example.com/mats/Purple.png",
+      "price": 148.7,
+      "score": 0.457
+    },
+    {
+      "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
-      "frame_code": "84006",
-      "frame_image_url": "/static/images/84006/square.png",
-      "frame_name": "Jensen",
-      "mat_color": "#A1A1A1",
-      "mat_name": "Soft Gray",
-      "mat_preview_url": "https://example.com/mats/Soft Gray.png",
-      "price": 146.1,
+      "frame_code": "140642",
+      "frame_image_url": "/static/images/140642/square.png",
+      "frame_name": "Baby Green",
+      "mat_color": "#FDF9E5",
+      "mat_name": "Warm white",
+      "mat_preview_url": "https://example.com/mats/Warm white.png",
+      "price": 118.1,
       "score": 0.457
     }
   ]
