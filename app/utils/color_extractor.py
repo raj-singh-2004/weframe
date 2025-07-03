@@ -25,7 +25,7 @@ def create_color_swatch(colors,block_size=100):
     base64_img=base64.b64encode(buffer.getvalue()).decode('utf-8')
     return base64_img
 
-def extract_dominant_colors(image_path, k=5):
+def extract_dominant_colors(image_path, k=1):
     img = cv2.imread(image_path)
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
     
