@@ -4,45 +4,48 @@ import json
 url = "http://localhost:5000/recommend"
 
 
-with open(".\\app\\static\\data\\frame_list.json",'r') as f:
+with open("./app/static/data/frame_list.json",'r') as f:
     frame_list = json.load(f)["frame_list"]  
 
-with open(".\\app\\static\\data\\mat_list.json",'r') as f:
+with open("./app/static/data/mat_list.json",'r') as f:
     mat_list = json.load(f)["mat_list"]  
 
-# Dummy frame list
-# frame_list = [
-#     {
-#         "frame_code": "10901",
-#         "frame_name": "Modern Black",
-#         "frame_image_url": "https://dummy.com/frames/black.png",
-#         "frame_corner_url": "https://dummy.com/frames/black_corner.png",
-#         "face_width_inch": 1.25,
-#         "price": 100.0
-#     },
-#     {
-#         "frame_code": "10902",
-#         "frame_name": "Classic Walnut",
-#         "frame_image_url": "https://dummy.com/frames/walnut.png",
-#         "frame_corner_url": "https://dummy.com/frames/walnut_corner.png",
-#         "face_width_inch": 1.5,
-#         "price": 130.0
-#     }
-# ]
+'''
+    The following are the format for the frame_list and mat_list 
+        Dummy frame list
+        frame_list = [
+            {
+                "frame_code": "10901",
+                "frame_name": "Modern Black",
+                "frame_image_url": "https://dummy.com/frames/black.png",
+                "frame_corner_url": "https://dummy.com/frames/black_corner.png",
+                "face_width_inch": 1.25,
+                "price": 100.0
+            },
+            {
+                "frame_code": "10902",
+                "frame_name": "Classic Walnut",
+                "frame_image_url": "https://dummy.com/frames/walnut.png",
+                "frame_corner_url": "https://dummy.com/frames/walnut_corner.png",
+                "face_width_inch": 1.5,
+                "price": 130.0
+            }
+        ]
 
-# # Dummy mat list
-# mat_list = [
-#     {
-#         "hex": "#FFFFFF",
-#         "name": "White",
-#         "preview_url": "https://dummy.com/mats/white.png"
-#     },
-#     {
-#         "hex": "#000000",
-#         "name": "Black",
-#         "preview_url": "https://dummy.com/mats/black.png"
-#     }
-# ]
+        Dummy mat list
+        mat_list = [
+            {
+                "hex": "#FFFFFF",
+                "name": "White",
+                "preview_url": "https://dummy.com/mats/white.png"
+            },
+            {
+                "hex": "#000000",
+                "name": "Black",
+                "preview_url": "https://dummy.com/mats/black.png"
+            }
+        ]
+'''
 
 # POST request payload
 payload = {
