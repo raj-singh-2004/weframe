@@ -30,6 +30,7 @@ from app.utils.color_extractor import extract_dominant_colors,cosine_similarity
 import colorsys
 import numpy as np
 
+
 # Configure Flask app and ensure upload folder is present
 app = Flask(__name__)
 UPLOAD_FOLDER = "app/static/uploads"
@@ -139,6 +140,87 @@ def compute_combo(frame, frame_rgb, aesthetic_score, mat_hex, artwork_path, budg
     
     return (frame, mat_hex, round(final_score, 3))
 
+
+from flask import Flask, request, jsonify, send_file
+from pathlib import Path
+import os
+from app.utils.working4 import ArtFrameRecommendationSystem
+
+system = ArtFrameRecommendationSystem()
+
+# @app.route("/overlay_on_wall", methods=["POST"])
+# def overlay_on_wall():
+#     """
+#     API endpoint to overlay art on wall.
+#     Expects multipart/form-data with:
+#       - wall (file)
+#       - art (file)
+#       - frame (optional file path or filename)
+#     """
+    
+
+#     try:
+#         wall = request.files["wall"]
+#         art = request.files["art"]
+#         # frame_path = request.form.get("frame", "default_frame.jpg")
+
+#         # Save uploads
+#         wall_path = Path("uploads") / wall.filename
+#         art_path = Path("uploads") / art.filename
+#         os.makedirs("uploads", exist_ok=True)
+#         wall.save(wall_path)
+#         art.save(art_path)
+
+#         # Run pipeline
+#         output_path = system.run_pipeline(str(wall_path), str(art_path))
+
+
+#         # Option A: return JSON with URL
+#         return jsonify({
+#             "status": "success",
+#             "output_url": f"/static/{Path(output_path).name}"
+#         })
+    
+    
+    
+    
+    
+
+        # Option B: send file directly
+        # return send_file(output_path, mimetype="image/jpeg")
+
+    # except Exception as e:
+    #     return jsonify({"status": "error", "message": str(e)}), 500
+
+
+# @app.route("/overlay_on_wall", methods=["POST"])
+# def overlay_on_wall():
+#     try:
+#         wall = request.files["wall"]
+#         art = request.files["art"]
+
+#         # Save uploads (optional for this test)
+#         wall_path = Path("uploads") / wall.filename
+#         art_path = Path("uploads") / art.filename
+#         os.makedirs("uploads", exist_ok=True)
+#         wall.save(wall_path)
+#         art.save(art_path)
+
+#         # Instead of running pipeline, just print debug info
+#         print("✅ Received wall:", wall.filename)
+#         print("✅ Received art:", art.filename)
+
+#         return jsonify({
+#             "status": "success",
+#             "wall_file": wall.filename,
+#             "art_file": art.filename
+#         })
+
+#     except Exception as e:
+#         return jsonify({"status": "error", "message": str(e)}), 500
+
+
+
 @app.route("/upload-artwork", methods=["POST"])
 def upload_artwork_file():
     """
@@ -150,6 +232,8 @@ def upload_artwork_file():
     path = os.path.join(UPLOAD_FOLDER, filename)
     image.save(path)
     return jsonify({"filename": filename})
+
+
 
 
 @app.route("/recommend", methods=["POST"])
@@ -250,7 +334,7 @@ def recommend_frames():
     seen = set()
     diverse_mats = []
     remaining_mats = []
-
+    
     for frame, mat_color, score in sorted(all_mat_scores, key=lambda x: x[2], reverse=True):
         if mat_color not in seen:
             diverse_mats.append((frame, mat_color, score))
@@ -304,3 +388,90 @@ def recommend_frames():
         "frames_only": frames_only,
         "frames_with_mat": frames_with_mat
     })
+
+from flask import Flask, request, jsonify
+from werkzeug.utils import secure_filename
+from pathlib import Path
+import os
+
+# Import your class file (adjust module name/path if different)
+from app.utils.working4 import ArtFrameRecommendationSystem
+
+
+BASE = Path(__file__).resolve().parent
+
+# Instantiate once so YOLO loads only on first use
+system = ArtFrameRecommendationSystem()
+
+# Ensure system.output_dir exists (pipeline expects this)
+system.output_dir = BASE / "static" / "final_outputs"
+system.output_dir.mkdir(parents=True, exist_ok=True)
+
+# Simple allowed subdirs for images (adjust if your layout differs)
+ALLOWED_SUBDIRS = {"walls", "arts", "frames"}
+
+def safe_static_path(subdir: str, filename: str) -> str:
+    """Return a safe path under ./static/<subdir>/<secure_filename> or raise ValueError."""
+    if subdir not in ALLOWED_SUBDIRS:
+        raise ValueError("Invalid subdir")
+    name = secure_filename(filename)
+    if not name:
+        raise ValueError("Invalid filename")
+    return str((BASE / "static" / subdir / name).resolve())
+
+@app.route("/overlay_on_wall", methods=["POST"])
+def overlay_on_wall():
+    """
+    POST JSON body:
+    {
+      "wall": "livingroom1.jpg",
+      "art": "sunset_painting.jpg",
+      "frame": "gold_frame.png"   <- optional
+    }
+
+    Response:
+      { "status": "success", "output_path": "/full/path/to/saved/image.jpg" }
+      or
+      { "status": "error", "message": "..." }
+    """
+    data = request.get_json(silent=True, force=True)
+    if not data:
+        return jsonify({"status": "error", "message": "Invalid or missing JSON body"}), 400
+
+    wall_name = data.get("wall")
+    art_name = data.get("art")
+    frame_name = data.get("frame")  # optional
+
+    if not wall_name or not art_name:
+        return jsonify({"status": "error", "message": "'wall' and 'art' fields are required"}), 400
+
+    try:
+        wall_path = safe_static_path("walls", wall_name)
+        art_path = safe_static_path("arts", art_name)
+        frame_path = safe_static_path("frames", frame_name) if frame_name else None
+
+        # Existence checks
+        if not os.path.exists(wall_path):
+            return jsonify({"status": "error", "message": f"Wall image not found: {wall_name}"}), 404
+        if not os.path.exists(art_path):
+            return jsonify({"status": "error", "message": f"Art image not found: {art_name}"}), 404
+        if frame_path and not os.path.exists(frame_path):
+            # fallback to None; run_pipeline handles missing frame
+            frame_path = None
+
+        # Run your pipeline (synchronous)
+        output = system.run_pipeline(wall_path, art_path, frame_path)
+
+        if output is None:
+            return jsonify({"status": "error", "message": "Processing failed, check server logs."}), 500
+
+        # Return absolute path saved by your pipeline
+        return jsonify({"status": "success", "output_path": str(output)}), 200
+
+    except ValueError as ve:
+        return jsonify({"status": "error", "message": str(ve)}), 400
+    except Exception as e:
+        app.logger.exception("overlay_on_wall failed")
+        return jsonify({"status": "error", "message": "Internal server error"}), 500
+
+

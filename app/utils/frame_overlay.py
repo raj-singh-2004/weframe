@@ -97,10 +97,13 @@ if __name__=="__main__":
     image_path="../static/sample_images/sample1.jpg"
     frames=data['frames']
     for frame_data in frames:
-        print(frame_data)
+        
         frame_path=f"../{frame_data['frame_path']}"
         face_width=frame_data.get('face_width_inch',1.0)
         frame_code=frame_data['code']
         overlay_artwork_on_frame(image_path,frame_path,face_width,frame_code)
-    
+
     print("All frames have been saved")
+
+
+    

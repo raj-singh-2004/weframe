@@ -10,6 +10,7 @@
       "price": 135.1,
       "score": 0.713
     },
+
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
@@ -20,6 +21,7 @@
       "price": 143.8,
       "score": 0.669
     },
+
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
@@ -30,6 +32,7 @@
       "price": 140.8,
       "score": 0.642
     },
+    
     {
       "artwork_url": "/static/uploads/test.jpg",
       "face_width_inch": 0.875,
